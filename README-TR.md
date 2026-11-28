@@ -21,7 +21,7 @@ seçtiğiniz renk. Geri kalan her şey, siz çağırana kadar yolunuzdan çekili
 
 <p align="center">Yalnızca indirmek mi istiyorsunuz? <a href="https://hyperpostulate.github.io/JTypeWriter/?lang=tr">Tek sayfa, teknik ayrıntı yok</a> - bu dosyanın geri kalanı uygulamayı derleyenler için.</p>
 
-JTypeWriter tek bir düz metin belgesi açar ve sonra geri planda kalır: hesap yok, bulut yok, proje biçimi yok. Metniniz seçtiğiniz dosyada ve o dosyanın zaten sahip olduğu kodlamada kalır. Paketlenmiş uygulama kendi Java çalışma zamanını taşır, yani önce hiçbir şey kurmanız gerekmez. Linux ve Windows'ta çalışır ve arayüzü İngilizce, Türkçe, Almanca, Fransızca, İspanyolca ve İtalyanca konuşur.
+JTypeWriter tek bir düz metin belgesi açar ve sonra sizi yalnız bırakır: hesap yok, bulut yok, proje biçimi yok. Metniniz seçtiğiniz dosyada ve o dosyanın zaten sahip olduğu kodlamada kalır. Paketlenmiş uygulama kendi Java çalışma zamanını taşır, yani önce Java kurmanız gerekmez. Linux ve Windows'ta çalışır ve arayüzü İngilizce, Türkçe, Almanca, Fransızca, İspanyolca ve İtalyanca konuşur.
 
 <p align="center">
   <img src="docs/media/hero-tr.gif" alt="JTypeWriter'ın koyu temasında yazmak: metin editörde büyürken durum çubuğu kelime, karakter, tuş vuruşu ve kelime/dakika sayıyor" width="900">
@@ -31,13 +31,13 @@ JTypeWriter tek bir düz metin belgesi açar ve sonra geri planda kalır: hesap 
 
 ## Neler var?
 
-- **Kazara mahvedemeyeceğiniz bir taslak.** YOLO modu Backspace, Delete, Kes ve Geri Al/İleri Al'ı kapatır; yalnızca ileri yazabilirsiniz. Her kayıt atomiktir, dönen yedekler tutar ve kaydedilmemiş iş 30 saniyede bir yedeklenir.
+- **Kazara bozamayacağınız bir taslak.** YOLO modu Backspace, Delete, Kes ve Geri Al/İleri Al'ı kapatır; yalnızca ileri yazabilirsiniz. Kayıtlar atomiktir ve dönen yedekler tutar; kaydedilmemiş iş 30 saniyede bir yedeklenir.
 - **Görünür bir güvenlik ağı.** Durum çubuğu her otomatik yedeği saatiyle onaylar; çökmeden sonra taslak geri teklif edilir ve o iletiyi kapatmak taslağı asla silmez.
-- **Yazma hissi.** Yazarken, Backspace veya Delete'e bastığınızda - seçtiğiniz ses düzeyinde - daktilo sesi, üç tema ve altı metin rengi; hepsi yazarken değiştirilebilir.
+- **Yazma hissi.** Yazdığınız her karakterde ve Backspace ya da Delete'te, seçtiğiniz ses düzeyinde daktilo tıkırtısı; ayrıca üç tema ve altı metin rengi - hepsi yazarken değiştirilebilir.
 - **Yazdıkça sayılar.** Kelime, boşluklu ve boşluksuz karakter, satır, tuş vuruşu, oturum süresi ve molaları saymayan sürdürülebilir kelime/dakika.
-- **Ekranda yalnızca metin.** `F11` tam ekran, `Ctrl+T` araç çubuğunu ve içinde duran komut menüsünü birlikte gizler; pencere başlığı hangi belgenin açık olduğunu ve kaydedilip kaydedilmediğini söyler.
-- **Kaldığınız yerden devam eden oturum.** Dil, tema, metin rengi, yazı boyutu, son belge ve onun imleç/scroll konumu ile pencere geometrisi bir sonraki açılışta geri yüklenir.
-- **Hiçbir şey kendiliğinden makinenizden çıkmaz.** Hesap yok, telemetri yok, açılışta denetim yok, arka planda istek yok. Dışa açılan tek eylemler sizin başlattıklarınızdır: Hakkında kartındaki e-posta bağlantısı ve yalnızca GitHub yayın sayfasını okuyan `Yardım → Güncellemeleri denetle`.
+- **Ekranda yalnızca metin.** `F11` tam ekranı açar ve kapatır, `Ctrl+T` araç çubuğunu ve içinde duran komut menüsünü birlikte gizler; pencere başlığı hangi belgenin açık olduğunu ve kaydedilip kaydedilmediğini söyler.
+- **Kaldığınız yerden devam eden oturum.** Dil, tema, metin rengi, yazı boyutu, imleç ve kaydırma konumuyla birlikte son belge ve pencere geometrisi bir sonraki açılışta geri yüklenir.
+- **Hiçbir şey kendiliğinden makinenizden çıkmaz.** Hesap yok, telemetri yok, açılışta denetim yok, arka planda istek yok. Dışa açılan eylemler yalnızca sizin başlattıklarınızdır: Hakkında kartındaki e-posta bağlantısı ve yalnızca GitHub yayın sayfasını okuyan `Yardım → Güncellemeleri denetle`.
 
 ---
 
@@ -63,7 +63,7 @@ JTypeWriter tek bir düz metin belgesi açar ve sonra geri planda kalır: hesap 
 
 - Karakter yazmak takırdar; imleç hareketi, fonksiyon tuşları ve kısayollar sessizdir.
 - Ses düzeyi araç çubuğundaki Ses açılır listesinden ya da `Görünüm → Ses` menüsünden seçilir: Kapalı, %25, %50, %75, %100. Seçim yeniden başlatmalar arasında hatırlanır.
-- Her tık kendi sesini başlatır, öncekini kesmez; böylece hızlı yazım kekeleme değil hızlı yazım gibi duyulur.
+- Her tık kendi sesini başlatır, öncekini kesmez; böylece hızlı yazım kekelemiş gibi değil, hızlı yazım gibi duyulur.
 
 ### YOLO Modu
 
@@ -77,10 +77,10 @@ JTypeWriter tek bir düz metin belgesi açar ve sonra geri planda kalır: hesap 
 Alt çubuk canlı olarak şunları gösterir:
 
 - Kelime sayısı, boşluklu ve boşluksuz karakter sayısı, satır sayısı.
-- Toplam tuş vuruşu ve oturum süresi (`SS:DD:SS`).
+- Toplam tuş vuruşu sayısı ve oturum süresi (`SS:DD:SS`).
 - Yalnızca aktif yazım süresine dayanan kelime/dakika; molalar değeri düşürmez.
 - `Ctrl+S` sonrası bir kayıt onayı (`Kaydedildi 12:04`) ve her otomatik yedekten sonra ayrı bir onay (`Yedek kaydedildi: 12:04`); böylece gerçek bir kayıt kurtarma kopyasıyla karışmaz.
-- Varsayılan 13 px metin; çift tıklayarak küçük, orta ve büyük arasında geçiş yapılır ve seçim hatırlanır.
+- Varsayılan durum çubuğu metni 13 px'tir; çift tıklayarak küçük, orta ve büyük arasında geçiş yapılır ve seçim hatırlanır.
 
 Kayıt onayı sonraki düzenlemede kaybolur; yedek onayı ise gerçek bir kayıt onun yerini alana ya da yeni bir belge açılana kadar kalır.
 
@@ -88,9 +88,10 @@ Kayıt onayı sonraki düzenlemede kaybolur; yedek onayı ise gerçek bir kayıt
 
 - `Ctrl+P` belgeyi yazdırır, `Ctrl+Shift+E` PDF olarak dışa aktarır; ikisi de Dosya menüsünde yer alır.
 - İkisi de **kaydedilmiş `.txt` dosyasını** kullanır, editör tamponunu değil: kaydedilmemiş değişiklik - ya da hiç kaydedilmemiş bir belge - önce Kaydet / Vazgeç sorusu çıkarır ve vazgeçmek hiçbir şeyin yazdırılmaması, hiçbir şeyin dışa aktarılmaması demektir.
-- Sayfa sabittir: paketlenmiş DejaVu Sans Mono, 12 punto, beyaz üzerine siyah, 20 mm kenar boşluklu A4 dikey. Tema, metin rengi ve editör yazı boyutu uygulanmaz.
+- Yazı tipi sabittir: paketlenmiş DejaVu Sans Mono, 12 punto, beyaz üzerine siyah. Tema, metin rengi ve editör yazı boyutu uygulanmaz.
+- Dışa aktarılan PDF A4 dikey ve 20 mm kenar boşluklarıyla yazılır; yazdırma işi yazıcının kendi sayfasını ve yazdırılabilir alanını kullanır.
 - PDF'i uygulamanın kendisi yazar ve aynı yazı tipini gömer, yani metni seçilebilir ve kopyalanabilir kalır.
-- Yazdırma ile PDF tek bir yerleşimi paylaşır; kâğıt ve dosya satırları aynı yerden kırar.
+- Yazdırma ile PDF tek bir sayfalama modelini paylaşır, yani satırlar aynı kuralla sarılır; yazdırılabilir genişlikler farklıysa satırların kırıldığı yer de farklı olur.
 - Hatalar uyarı açar; tamamlanan yazdırma ya da yazılan dosya hiçbir şey söylemez.
 
 ### Tam Ekran ve Araç Çubuğu
@@ -129,7 +130,7 @@ Kayıt onayı sonraki düzenlemede kaybolur; yedek onayı ise gerçek bir kayıt
 - Kısa bir pencerede karttan daha uzun bir kart pencereye sığacak kadar küçülür ve kaydırılır, kenardan taşmaz.
 - İçerik her açılışta ve dil değişiminde yeniden kurulur, yani açık kalan bir kart önceki dilde kalamaz.
 - Hoş geldin kartındaki "bir daha gösterme" onay kutusu hatırlanır; geri dönüş yolu `Dosya → Karşılama kartını göster`'dir.
-- `Dosya → Son Dosyalar` son on belgeyi en yenisi başta olacak şekilde listeler. Satırlar dosya adını gösterir, tam yol ipucundadır; uygulama dışında silinen bir belge listeden sessizce düşer.
+- `Dosya → Son Dosyalar` son on belgeyi en yenisi başta olacak şekilde listeler. Satırlar dosya adını gösterir, tam yol ipucu olarak gösterilir; uygulama dışında silinen bir belge listeden sessizce düşer.
 - Son dosya satırı `Aç` ile aynı kaydedilmemiş değişiklik kapısından geçer - düzenleyiciyi atmanın ikinci bir yolu değildir.
 
 ### Veri Güvenliği ve Kurtarma
@@ -139,7 +140,7 @@ Kayıt onayı sonraki düzenlemede kaybolur; yedek onayı ise gerçek bir kayıt
 - **Otomatik yedekler.** Kaydedilmemiş iş 30 saniyede bir ve pencere odağı kaybolduğunda anlık görüntülenir; durum çubuğu her birini saatiyle onaylar.
 - **Çökmeden sonra kurtarma.** Geriye kalan taslak bir sonraki açılışta teklif edilir: geri yükle, sil ya da sonra sor. Bu iletiyi kapatmak hiçbir şeyi silmez.
 - **Silme istisnadır.** Taslak yalnızca kapatma istemi yanıtlandığında silinir - belge kaydedildiyse ya da açıkça atmayı seçtiyseniz. Diğer tüm çıkışlar taslağı bir sonraki açılış için saklar.
-- **Yedek belgeyi geriye çeviremez.** Diskteki dosya taslaktan daha yeniyse metin yine geri yüklenir, ancak özgün yolu olmadan; böylece kayıt Farklı Kaydet'e zorlanır.
+- **Kurtarılan taslak belgeyi geriye çeviremez.** Diskteki dosya taslaktan daha yeniyse metin yine geri yüklenir, ancak özgün yolu olmadan; böylece kayıt Farklı Kaydet'e zorlanır.
 - **Arızalar görünür.** Yazılamayan bir yedek, sonraki yazım başarılı olana kadar durum çubuğunda uyarı bırakır ve tek bir diyalogla ne yapılacağını açıklar. Başarısız bir taslak silme kendi kısa uyarısını gösterir ve diyalog açmaz.
 - **Belge farkındalığı.** Başlık belgenin adını, kaydedilmemiş değişiklik varken `*` işaretini ve mod açıkken `[YOLO]` rozetini gösterir.
 - **Yeni belge gerçek bir karardır.** `Ctrl+N` aynı kaydet / kaydetme / iptal sorusunu sorar ve geri alma geçmişi belge sınırında durur.
@@ -162,13 +163,13 @@ Kayıt onayı sonraki düzenlemede kaybolur; yedek onayı ise gerçek bir kayıt
 
 ### Uygulama Dışından Belge Açma
 
-- `JTypeWriter notlar.txt` o belgeyi açar; dosya ilişkilendirmesi veya çift tıklama aynı yolu aynı koddan geçirir.
+- `JTypeWriter notlar.txt` o belgeyi açar. Dosya ilişkilendirmesi kurulmaz, yani uygulama dışından bir belgeyi adlandırmanın yolu komut satırıdır.
 - Yalnızca bir dosya adlandırılabilir: ikinci argüman adını söyleyen bir diyalogla reddedilir.
 - Olmayan bir yol, bir klasör ya da çözülemeyen bir argüman, sessizce boş bir düzenleyiciye düşmek yerine arayüz dilinde bildirilir.
 - Argüman yoksa, kendi onay kutusuyla kapatmadığınız sürece karşılama kartı görünür.
 - Kurtarılan taslak komut satırındaki belgeden önce gelir: o metnin tek kopyası odur, adlandırılan dosya ise hâlâ diskte.
 - **Sürükle-bırak da aynı şekilde çalışır.** Bir `.txt` veya `.md` dosyasını pencerenin herhangi bir yerine bırakın; dosya Aç ile aynı kapıdan, kaydetme sorusu dahil, açılır.
-- Hiç dosya olmaması, birden çok dosya, bir klasör, bir PDF ya da bırakmadan önce kaybolmuş bir dosya, neyin bırakıldığını söyleyen bir diyalogla reddedilir.
+- Boş bir bırakma, birden çok dosya, bir klasör, bir PDF ya da bırakmadan önce kaybolmuş bir dosya, neyin bırakıldığını söyleyen bir diyalogla reddedilir.
 
 ### Tek Örnek
 
@@ -194,7 +195,7 @@ Altı renk - Varsayılan, Adaçayı, Lavanta, Kum, Çelik, Gül. `Ctrl+Shift+C` 
 
 ### Desteklenen Diller
 
-Altı dil: İngilizce, Türkçe, Almanca, Fransızca, İtalyanca ve İspanyolca. Dil değiştirildiğinde araç çubuğu, menüler, diyaloglar, kartlar, pencere başlığı ve durum çubuğu anında güncellenir; her tarih ve saat o dilin kendi biçimiyle yazılır.
+Altı dil: İngilizce, Türkçe, Almanca, Fransızca, İspanyolca ve İtalyanca. Dil değiştirildiğinde araç çubuğu, menüler, diyaloglar, kartlar, pencere başlığı ve durum çubuğu anında güncellenir; her tarih ve saat o dilin kendi biçimiyle yazılır.
 
 ---
 
@@ -204,9 +205,9 @@ JTypeWriter'ın sakladığı her şey makinenizde kalır. Hesap yok, telemetri y
 
 - **Nerede durur:** `~/.jtypewriter/` - tercihler, kurtarma taslakları, loglar ve tek örnek kilidi.
 - **Taslaklar metninizi içerir.** Her kurtarma taslağı kaydedilmemiş belgenin metnini birebir tutar; ertelediğiniz taslak temiz çıkıştan sonra da kalır ve bir sonraki açılışta yeniden teklif edilir.
-- **Yedekler belgelerinizin yanında durur.** Üzerine yazma `<document>.bak`, `.bak.1` ve `.bak.2` bırakır; kayıt, dosyayı yerine taşımadan önce yanına `jtw-*.tmp` geçici dosyası yazar. İkisi de belge metnini içerir, bu yüzden bir belge diskte boyutunun dört katı yer kaplar - kayıt sırasında kısa süreliğine altı katına çıkar. İlk kayıt bunu bir kez söyler.
+- **Yedekler belgelerinizin yanında durur.** Üzerine yazma `<document>.bak`, `.bak.1` ve `.bak.2` bırakır; kayıt, dosyayı yerine taşımadan önce yanına `jtw-*.tmp` geçici dosyası yazar. Bunların hepsi belge metnini içerir, bu yüzden kaydedilmiş bir belge diskte boyutunun dört katı yer kaplayabilir - kayıt yazılırken kısa süreliğine altı katına çıkar. İlk kayıt bunu bir kez söyler.
 - **Loglar** her biri bir megabaytlık, dönen üç dosyada tutulur; dosya yollarını, hata iletilerini ve yığın izlerini içerir.
-- **Kurtarma taslakları temizlenir.** Ertelenen taslakların süresi 30 gün sonra dolar ve park edilmiş küme 10 dosya / 64 MiB ile sınırlıdır; etkin bir taslağın süresi asla dolmaz - başka bir çalışan örneğe ait olabilir.
+- **Kurtarma taslakları temizlenir.** Ertelenen taslakların süresi 30 gün sonra dolar ve park edilmiş küme 20 dosya / 64 MiB ile sınırlıdır; etkin bir taslağın süresi asla dolmaz - başka bir çalışan örneğe ait olabilir.
 - **Hepsini silmek:** önce uygulamayı kapatın - aksi halde log tutucusu ve kilit yeniden oluşturulur - sonra `~/.jtypewriter` dizinini ve belgelerinizin yanındaki `<document>.bak*` ile artık kalmış `jtw-*.tmp` dosyalarını silin. Uygulama içinde "tüm verileri sil" komutu yoktur ve uygulamayı kaldırmak bu veriyi silmez.
 
 Dosya adları, kodlamalar ve sınırların ayrıntısı [Diskteki veriler](#diskteki-veriler) bölümündedir.
@@ -262,7 +263,7 @@ doğrulamak için `SHA256SUMS` dosyasıyla birlikte indirin.
 
 | Gereksinim | Sürüm |
 |------------|-------|
-| Paketlenmiş uygulama | Java gerekmez (gömülü JDK çalışma zamanı) |
+| Paketlenmiş uygulama | Java gerekmez (gömülü çalışma zamanı) |
 | Kaynaktan derleme / fat JAR | Java 25+, Maven 3.8+ |
 
 ### Derleme ve Çalıştırma
@@ -286,49 +287,41 @@ mvn clean package                    # Derleme + test + ince JAR + fat JAR
 ./scripts/smoke-appimage.sh --skip-build  # Derlenen imajı başlat; .deb paketini kur, çalıştır ve kaldır
 ./scripts/capture-hero-gif.sh        # README'deki hero GIF'ini paketlenmiş imajdan yeniden kaydet
 mvn test -Dtest=SessionStatsTest     # Tek test sınıfı
-mvn test -Dtest=FileServiceTest      # Tek test sınıfı
 ```
 
-Paketleme iki JAR üretir: ince olanı (yalnızca uygulama sınıfları) ve JavaFX'i kendi native
+Paketleme iki JAR üretir: yalnızca uygulama sınıflarını taşıyan ince JAR ve JavaFX'i kendi native
 kütüphaneleriyle birlikte taşıyan `jar-with-dependencies`. Bu native kütüphaneler derlemenin
 yapıldığı makineden geldiği için fat JAR yalnızca derlendiği platformda çalışır; `java -jar`
-için bir kolaylık artefaktıdır, platformlar arası dağıtım değildir ve yerel imajın taşıdığı
-şey de değildir. `scripts/package.sh` yerel bir imaj üretir ve ana makinenin platformunu
-seçtiği için her hedef platformda çalıştırılması gerekir - sürüm iş akışı bunu her işletim
-sistemi için bir kez çalıştırır. Geliştirme girişi `mvn javafx:run` komutudur.
+için bir kolaylıktır, platformlar arası dağıtım değildir ve yerel imajın taşıdığı şey de
+değildir. `scripts/package.sh` bu yerel imajı üretir ve ana makinenin platformunu seçtiği için
+her hedef platformda bir kez çalıştırılmalıdır; sürüm iş akışı tam olarak bunu yapar.
+Geliştirme girişi `mvn javafx:run` komutudur.
 
 Yerel imaj üç parçadan kurulur; hiçbiri fat JAR değildir:
 
 - uygulamanın kendisi olan ince JAR;
 - `jlink` ile **ölçülmüş** bir modül listesinden üretilen çalışma zamanı
   (`java.base`, `java.desktop`, `java.logging`, `java.scripting`, `jdk.unsupported`),
-  böylece imaj artık derleyici, JShell, konsol ve ana makine JDK'sının JDBC/XML kuyruğunu
-  taşımıyor;
+  böylece imaj derleyici, JShell, konsol ve ana makine JDK'sının JDBC/XML kuyruğunu
+  taşımaz;
 - `lib/javafx` altına konan ve `--module-path`/`--add-modules` ile çözülen JavaFX modül
   jar'ları, yani JavaFX "unnamed module"dan yüklenen sınıflar değil, adlandırılmış
   modüller. Jar'lar bilinçli olarak çalışma zamanına **linklenmez**: `jlink` modüler bir
   jar'dan yalnız `lib/` ve `bin/` taşır, JavaFX ise `.so` dosyalarını jar kökünde tutar;
   linklenmiş bir JavaFX `libglassgtk3.so` bulunamadan açılırdı. GPL metni yanlarında
-  `lib/javafx/legal/` altında taşınır. Bu dizini jpackage'ın `--app-content` seçeneğine
-  bırakmıyoruz, script kendisi yazıyor: Linux'ta o seçenek ağacın tamamını kopyaladı,
-  Windows'ta aynı çağrı `lib/javafx` içinde jar'ları olup `legal/` alt dizini olmayan bir
-  imaj üretti — yani lisans Windows kurulum paketinden sessizce düştü. Başlatıcının
-  seçeneği bu dizini `$APPDIR`'a **göreli** adlandırır (`$APPDIR/../javafx` Linux'ta,
-  `$APPDIR/../lib/javafx` Windows'ta; ikisi de `<imaj>/lib/javafx`), `$ROOTDIR` ile
-  **değil**: o makro `imageRoot`'tan genişletilir ve başlatıcı onu yalnız düz app image
-  olarak çalışırken kurar; kurulu bir `.deb`'te boş genişleyip modül yolunu `/lib/javafx`
-  yapıyordu.
+  `lib/javafx/legal/` altında taşınır. Bu dizini jpackage'a bırakmak yerine script
+  kendisi yazar; başlatıcı modül yolunu `$APPDIR`'a **göreli** adlandırır
+  (`$APPDIR/../javafx` Linux'ta, `$APPDIR/../lib/javafx` Windows'ta; ikisi de
+  `<imaj>/lib/javafx`), böylece aynı yerleşim hem açılmış imajdan hem kurulu bir
+  `.deb`'ten çözülür.
 
-Etki iddia değil ölçüm: uygulama imajı 147 MiB'den 73 MiB'ye, `.deb` 48 MiB'den 44 MiB'ye
-indi ve açılış logundaki `Unsupported JavaFX configuration: classes were loaded from
-'unnamed module'` uyarısı kayboldu.
+Uygulama imajı yaklaşık 73 MiB, `.deb` ise yaklaşık 44 MiB'tir.
 
-`--installer` seçeneği bu görüntüyü Linux ve Windows için platform kurulum paketine
-(`.deb`, `.msi`) dönüştürür — CI iş akışının çalıştırdığı komut da budur. Her sürüm her
-platform için iki kanalı da yayımlar: kurulum paketi ve taşınabilir `.tar.gz`; hangisinin
-ürün varsayılanı olacağı hâlâ açık bir karardır, yani `--installer` desteklenen yollardan
-biridir, kararlaştırılmış olan değil. Uygulama sürümünün tek kaynağı `pom.xml`'dir:
-script sürümü üretilen artefaktten geri okur ve jpackage kurallarına karşı doğrular.
+`--installer` seçeneği bu görüntüyü platform kurulum paketine (Linux'ta `.deb`,
+Windows'ta `.msi`) dönüştürür - CI iş akışının çalıştırdığı komut da budur. Her sürüm her
+platform için iki kanalı da yayımlar: kurulum paketi ve taşınabilir `.tar.gz`. Uygulama
+sürümünün tek kaynağı `pom.xml`'dir; script sürümü üretilen artefaktten geri okur ve
+jpackage kurallarına karşı doğrular.
 
 `scripts/verify-artifacts.sh` o döngünün diğer yarısını kapatır: depodaki yükü (`LICENSE`,
 `NOTICE`, `THIRD-PARTY-NOTICES`, `legal/`, ince JAR, JavaFX modül jar'ları ve her jar'ın
@@ -350,23 +343,22 @@ sorgudur. Windows'ta imajı başlatır ve jpackage başlatıcısının ayakta ka
 şart koşar. Her başlatmada log ayrıca `unnamed module` için denetlenir: JavaFX'in
 yeniden classpath'e dönmesinin tek belirtisi odur. CI'daki `smoke` işi bunu iki işletim
 sistemi ayağında, derleme işinin ürettiği artefakt üzerinde çalıştırır; böylece
-"paketlendi" artık test edilmeden gönderilmez.
+paketlenen uygulama sürümden önce çalıştırılmış olur.
 
 Yanlış araç zinciri derlemeyi başlamadan durdurur: `maven-enforcer-plugin` `validate`
 aşamasında çalışır, JDK'nın `pom.xml`'deki `java.version` değerinden (25) eski olmamasını
 ve Maven'ın 3.8 veya üstü olmasını şart koşar, eksiği tek satırda söyler; böylece
 `release 25` hakkındaki bir derleyici hatasının peşine düşmezsiniz.
 
-Başlatıcı, pencere ve görev çubuğu simgesi, görselin tek kaynağı olan
+Başlatıcı, pencere ve görev çubuğu simgeleri, görselin tek kaynağı olan
 `src/main/resources/icons/jtypewriter.svg` dosyasından üretilir: `scripts/generate-icons.py`
 PNG setini ve Windows `.ico` dosyasını `icons.manifest` ile birlikte yeniden
 oluşturur; `scripts/package.sh` platforma göre doğru biçimi seçip `jpackage`'a
 aktarır. `--check` her varlığın özetini manifesttekiyle karşılaştırır; asıl
 kırılma noktası olan "görsel düzenlendi, script çalıştırılmadı" durumunu her
 makinede yakalar, çünkü hiçbir rasterleştiriciye ihtiyaç duymaz. `--render` daha
-güçlü, makineye özgü kanıttır: SVG'yi yeniden rasterleştirip pikselleri depodaki
-varlıklarla karşılaştırır (tam eşleşme %0,00 fark; kasıtlı bir palet değişikliği
-%0,33 ile yine kırmızıya döner). Script, ImageMagick 7'nin `magick` sürücüsünü de
+güçlü, makineye özgü kontroldür: SVG'yi yeniden rasterleştirip pikselleri depodaki
+varlıklarla karşılaştırır. Script, ImageMagick 7'nin `magick` sürücüsünü de
 eski sürüm 6'nın `convert` komutunu da kabul eder; böylece yeniden üretim hem
 geliştirici makinesinde hem ImageMagick 6 paketleyen bir çalıştırıcıda çalışır.
 
@@ -400,8 +392,8 @@ Yerelleştirilmiş metin, `src/main/resources/` altında dil başına bir pakett
 | Türkçe | `messages_tr.properties` | `TR` |
 | Almanca | `messages_de.properties` | `DE` |
 | Fransızca | `messages_fr.properties` | `FR` |
-| İtalyanca | `messages_it.properties` | `IT` |
 | İspanyolca | `messages_es.properties` | `ES` |
+| İtalyanca | `messages_it.properties` | `IT` |
 
 ### Diskteki veriler
 
@@ -417,7 +409,7 @@ JTypeWriter'ın kendi verisi `~/.jtypewriter/` altındadır:
 
 - Taslak, küçük bir başlık ile metinden oluşur. Başlık, metnin geldiği mutlak yolu Base64 ile kodlanmış olarak tutar; böylece ayırıcılar ve satır sonları bozulmaz - bu bir kodlama, şifreleme değil - yani taslak, geldiği belgeden daha uzun yaşayabilir.
 - Kurtarma taraması yalnızca düz dosyaları okur: taslak gibi adlandırılmış bir sembolik bağ izlenmez, yok sayılır; 64 MiB'ın üzerindeki bir dosya başlangıçta yüklenmek yerine atlanır.
-- Park edilen taslakların süresi 30 gün sonra dolar ve park edilmiş küme 10 dosya / 64 MiB ile sınırlıdır; etkin bir `draft-<uuid>.jtw` asla süresi dolmaz, çünkü başka bir çalışan örneğe ait olabilir.
+- Park edilen taslakların süresi 30 gün sonra dolar ve park edilmiş küme 20 dosya / 64 MiB ile sınırlıdır; etkin bir `draft-<uuid>.jtw` asla süresi dolmaz, çünkü başka bir çalışan örneğe ait olabilir.
 - Ayrıştırılamayan bir ayar dosyası `settings.properties.corrupt` olarak kenara alınır ve tanılama için saklanır.
 
 ### Mimari
@@ -645,7 +637,7 @@ mvn test -Dtest=SessionStatsTest#wordCountIsCorrect
 | `PdfExportTest` | PDF yazıcısı, ürettiği dosyanın kurallarına karşı: başlık ve sonlandırıcı, her xref ofsetinin kendi `<n> 0 obj` kaydına düşmesi, her akışın `/Length` değerinin baytlarıyla eşleşmesi (Flate akışları açılarak), A4 `/MediaBox`, sayfalama sayısı kadar sayfa, gömülü `/FontFile2`'nin paketlenmiş monospace TTF'ye bayt bayt açılması, `/ToUnicode`'un glifleri kod noktalarına geri eşlemesi (Türkçe karakterler dâhil), her içerik akışında beyaz sayfanın ve siyah metnin boyanması ve aynı metnin iki kez çiziminin bayt bayt aynı olması |
 | `TrueTypeFontTest` | Dışa aktarma ve yazdırmanın arkasındaki asgari TTF okuyucusu: `unitsPerEm`, pozitif glif sayısı, 'A' ve 'ş' harflerinin gerçek gliflere eşlenmesi, 'i' ile 'W' ilerlemelerinin eşitliğiyle yüzün eşaralıklı olduğunun kanıtlanması, pozitif yükseliş ve font olmayan baytların çöp olarak ayrıştırılmak yerine reddedilmesi |
 | `PackagingNoticesTest` | Paketleme sözleşmesi: `META-INF/THIRD-PARTY-NOTICES` ve üç lisans metni sınıf yolunda; bildirim her paketlenen bileşeni gerçek SPDX kimliğiyle adlandırıyor, FFmpeg'in dağıtılmadığını söylüyor, 100 sütun içinde yalnızca LF kullanıyor ve depodaki dosyayla bayt-özdeş, böylece bayat bir derleme çıktısı testi geçemiyor |
-| `ContrastRatioTest` | WCAG kontrast matematiği (siyah-beyaz 21:1, aynı renkler 1:1, 4.5 sınırı) ve durum metni, otomatik kayıt uyarısı, araç çubuğu metni, düz popup satırı ya da varsayılan editör metni AA'nın veya 13 px'in altına düşerse (ya da bir tema `base.css`'in hiç okumadığı bir token tanımlarsa), odak halkası 3:1'in altına düşerse, vurgulanan popup satırı metni AA'nın altına düşerse, popup hücresi yazı boyutu kapalı combo'nun boyutundan saparsa, odak rengi yeniden saydamlaşırsa ya da var olmayan bir JavaFX CSS özelliği (`-fx-letter-spacing`, `-fx-transition`) geri dönerse derlemeyi başarısız kılan CSS ayrıştırma korumaları |
+| `ContrastRatioTest` | WCAG kontrast matematiği (siyah-beyaz 21:1, aynı renkler 1:1, 4.5 sınırı) ve durum metni, otomatik kayıt uyarısı, araç çubuğu metni, düz popup satırı ya da varsayılan editör metni AA'nın veya 13 px'in altına düşerse (ya da bir tema `base.css`'in hiç okumadığı bir token tanımlarsa), odak halkası 3:1'in altına düşerse, vurgulanan popup satırı metni AA'nın altına düşerse, popup hücresi yazı boyutu kapalı combo'nun boyutundan saparsa, odak rengi saydam olursa ya da bir tema var olmayan bir JavaFX CSS özelliği tanımlarsa (`-fx-letter-spacing`, `-fx-transition`) derlemeyi başarısız kılan CSS ayrıştırma korumaları |
 | `CiGatesTest` | CI kapı sözleşmesi: ortak iş akışı ikon güncellik kontrolünü ve artefakt doğrulamasını gerçekten çağırıyor, ikon kontrolü derlemeden önce ve yeniden rasterleştirmeden iki işletim sistemi ayağında koşuyor, artefakt kontrolü paketlemeden sonra koşuyor, artefakt kapısı Linux ayağında kalıyor (`.deb` paketini açıyor), `maven.yml` ile `release.yml` kendi adım listelerini tutmak yerine ortak iş akışını çağırıyor ve yayın yalnız normalleştirilmiş `dist/` varlıklarını indiriyor |
 | `ReadmeMediaTest` | README ekran görüntüleri gerçektir: her `docs/media` referansı vardır ve boş değildir, her yarı kendi arayüz dilinde çekilmiş kaydı gösterir, her görsel etiketi `alt` metni taşır, hero animasyonu özellik listesinin üstünde durur, GIF belge boyutundadır ve byte bütçesinin içindedir, `src/main/resources/icons` altına hiçbir şey girmez ve `capture-hero-gif.sh` hâlâ README'lerin gösterdiği dosyaları üretir |
 | `SitePageTest` | `site/` altındaki tanıtım sayfası ve onu yayınlayan iş akışı: her cümle, ekran görüntüsü ve `alt` metni iki dilde de var ve dil değiştirici gerçek etiketli bir radio grubudur, sayfa üçüncü taraf stil/script/görsel yüklemez ve yalnızca GitHub'a bağlanır, indirme düğmesi sabit sürüm yerine `/releases/latest` adresini izler ve dağıtım işi `docs/media` kayıtlarını ödünç alır, Pages izinlerini bildirir ve hazırlanan kopyayı yok sayar |
@@ -661,28 +653,28 @@ mvn test -Dtest=SessionStatsTest#wordCountIsCorrect
 | `AudioAssetTest` | Paketlenen tuş sesi bir yayın varlığıdır: classpath'te, biçimi ve SHA-256'sı `PROVENANCE.md` ile eşleşir, sessizlik değil duyulabilir bir geçiştir ve kaynak bilgisi yazarlığı ve lisansı belirtir |
 | `SoundLevelTest` | Ses merdiveni: kademeler sessizlikten tama yükselir, yalnızca `OFF` sessizdir ve merdiven dışı kalıcı bir ses en yakın kademeye çözülür |
 | `SoundPolicyTest` | Hangi tuşların takırdadığı: bir karakter yazmak takırdar, tanımsız karakter sessizdir, basışta yalnızca silme tuşları takırdar ve bir kısayol akoru hangi tuş olursa olsun sessizdir |
-| `StatsPerfHarnessTest` | Artımlı sayaçların arkasındaki tavan: 10 MiB'lık belgede tek gerçek `StatsBarModel.refresh` (biçimlendirme dâhil) CI'da 50 ms'nin altında kalıyor. Tam metin sürümü saniyede bir ~164 ms ölçüyordu, yani O(n) bir yenileme geri dönerse derleme düşer |
+| `StatsPerfHarnessTest` | Artımlı sayaçların arkasındaki tavan: 10 MiB'lık belgede tek gerçek `StatsBarModel.refresh` (biçimlendirme dâhil) CI'da 50 ms'nin altında kalır; tam metin yenilemesi bu tavanı aşar ve derlemeyi düşürür |
 | `FxThreadIoTest` | Toolkit açmadan FX thread değişmezi: açma, kaydetme ve otomatik kayıt diske yalnız `IoExecutor` üzerinden gidiyor (`fxThreadTasks()` sıfır kalıyor), temiz otomatik kayıt tikinde belge metni kopyalanmıyor ve kaydetme sürerken yazılan metin sonrasında kirli kalıyor |
 | `RecoveryTargetPathTest` | Kurtarma taslağının başlığı ile sonraki kaydetme arasındaki koruma: yol mutlak, kanonik, izinli bir kökün altında ve uygulamanın kendi veri dizininin dışında olmalı. Göreli yol, kök dışına çıkan `..`, kırık symlink ya da izinli kök tanımlanmamış durum reddediliyor (fail closed) ama kurtarılan metin yine sunuluyor |
 
 ### CI/CD
 
-GitHub Actions iş akışları: `main` dalına her push ve pull request'te derleme ve test (`.github/workflows/maven.yml`), sürüm tag'inde yayın (`.github/workflows/release.yml`). Kapıları ikisi de kendisi tanımlamıyor: ikisi de ortak `.github/workflows/verify-build.yml` iş akışını çağırıyor, böylece bir tag dalın koştuğu ikon kontrolünü, yerel ayar koşularını, bayt karşılaştırmasını ve smoke açılışını aynen koşuyor.
+GitHub Actions iş akışları: `main` dalına her push ve pull request'te derleme ve test (`.github/workflows/maven.yml`), sürüm tag'inde yayın (`.github/workflows/release.yml`). Kapıları ikisi de kendisi tanımlamıyor: ikisi de ortak `.github/workflows/verify-build.yml` iş akışını çağırıyor, böylece bir tag, bir dalın koştuğu ikon kontrolünü, yerel ayar koşularını, bayt karşılaştırmasını ve smoke açılışını aynen koşuyor.
 
 - **Tetikleme**: `main` dalına her push ve pull request'te çalışır
 - **Ortam**: Ubuntu ve Windows (build matrisi)
 - **JDK**: Temurin 25
 - **Komut**: `mvn -B package` (derleme + testler), ardından `scripts/package.sh --skip-build --installer`
-- **Kapılar**: `scripts/generate-icons.py --check` iki işletim sistemi ayağında da derlemeden önce koşar: her simgenin özetini `icons.manifest` ile karşılaştırır, böylece kanonik görselle artık eşleşmeyen bir varlık on dakika sonra değil bir dakika içinde kırmızı olur. Bilerek yeniden rasterleştirmez: ImageMagick aynı pikselleri farklı derlemelerde farklı baytlara kodlar, yani CI'da bayt ya da piksel karşılaştırması görseli değil araç zincirini karşılaştırırdı. `scripts/verify-artifacts.sh --skip-build` paketlemeden sonra koşar (Linux ayağı, çünkü `.deb` paketini `dpkg-deb` ile açar) ve depo yükü, uygulama görüntüsü ile kurulum paketi arasındaki bayt bayt karşılaştırmayı yeniden kanıtlar. Ayrı bir `smoke` işi paketlenen artefaktı indirip `scripts/smoke-appimage.sh --skip-build` betiğini iki işletim sistemi ayağında çalıştırır: Linux imajı Xvfb altında başlatır, `.deb` paketini kurar, çalıştırır ve kaldırır; Windows başlatıcının ayakta kalmasını şart koşar
+- **Kapılar**: `scripts/generate-icons.py --check` iki işletim sistemi ayağında da derlemeden önce koşar ve her simgenin özetini `icons.manifest` ile karşılaştırır, böylece kanonik görselle artık eşleşmeyen bir varlık gönderilmeden önce hızla kırmızı olur. Bilerek yeniden rasterleştirmez: ImageMagick aynı pikselleri farklı derlemelerde farklı baytlara kodlar, yani CI'da bayt ya da piksel karşılaştırması görseli değil araç zincirini karşılaştırırdı. `scripts/verify-artifacts.sh --skip-build` paketlemeden sonra Linux ayağında koşar (`.deb` paketini `dpkg-deb` ile açtığı için) ve depo yükü, uygulama görüntüsü ile kurulum paketi arasındaki bayt bayt karşılaştırmayı kanıtlar. Ayrı bir `smoke` işi paketlenen artefaktı indirip `scripts/smoke-appimage.sh --skip-build` betiğini iki işletim sistemi ayağında çalıştırır: Linux imajı Xvfb altında başlatır, `.deb` paketini kurar, çalıştırır ve kaldırır; Windows başlatıcının ayakta kalmasını şart koşar
 - **Diller**: test paketi Türkçe ve Almanca sistem dillerinde de çalışır; böylece yerelleştirme regresyonları (ör. bir dilin sessizce sistem diline çözülmesi) gözden kaçamaz
 - **Artefaktlar**: her işletim sistemi için yerel uygulama görüntüsü ve platform kurulum paketi (`.deb` / `.msi`)
-- **Sürümler**: `pom.xml` sürümüyle eşleşen bir `v*` tag'i itildiğinde iki platform da derlenip bir GitHub Release'e yüklenir; yanına `SHA256SUMS` dosyası eklenir, böylece ikililer birkaç gün sonra silinen Actions artefaktlarına bağlı kalmaz. Aynı iş akışı elle **kuru koşu** olarak da başlatılabilir: `prepare`, iki işletim sistemi derlemesi, varlık/kaynak/özet birleştirmesi, beş varlık assert'i ve sürüm notu üretimi aynen koşar; yayımlama yerine bir artefakt yüklenir ve içinde tam olarak yayımlanacak set bulunur. Elle başlatılan bir koşu yayımlayamaz - dal ucundan üretilen bir sürüm kendi tag'inden yeniden üretilemez - bu yüzden `dry_run` varsayılanı `true`'dur ve `false` isteği `prepare` içinde reddedilir. Yayımlanan sürüm normal bir sürümdür, ön sürüm değil: `v1.1.0` `--prerelease` işaretini, nottaki erken erişim cümlesiyle birlikte kaldırdı, çünkü proje artık kullanıma hazır dediği bir sürümü yayımlıyor. Bayrak ile cümle aynı şeyin iki iddiasıdır; bu yüzden `ReleaseNotesTest` ikisini bir çift olarak pinliyor - yayımlama adımında bayrak yok, notun iki yarısında da erken derleme ifadesi yok - ve biri diğeri olmadan geri gelemez. Her not ayrıca neyin değiştiğini listeler: önceki tag ile bu sürüm arasındaki commit'lerin **yalnızca başlıkları**, en yenisi en üstte, merge commit'ler ve commit gövdeleri hariç; iki dilde de açılış paragrafının hemen altındaki değişiklik başlığının ardında
+- **Sürümler**: `pom.xml` sürümüyle eşleşen bir `v*` tag'i itildiğinde iki platform da derlenip bir GitHub Release'e yüklenir; yanına `SHA256SUMS` dosyası eklenir, böylece yayımlanan ikililer süresi dolan Actions artefaktlarına bağlı kalmaz. Aynı iş akışı elle **kuru koşu** olarak da başlatılabilir: `prepare`, iki işletim sistemi derlemesi, varlık/kaynak/özet birleştirmesi, beş varlık assert'i ve sürüm notu üretimi aynen koşar; yayımlama yerine bir artefakt yüklenir ve içinde tam olarak yayımlanacak set bulunur. Elle başlatılan bir koşu yayımlayamaz - dal ucundan üretilen bir sürüm kendi tag'inden yeniden üretilemez - bu yüzden `dry_run` varsayılanı `true`'dur ve `false` isteği `prepare` içinde reddedilir. Yayımlanan sürüm normal bir sürümdür, ön sürüm değil: yayımlama adımında `--prerelease` bayrağı yoktur ve notun iki yarısında da erken derleme ifadesi bulunmaz; `ReleaseNotesTest` bu ikisini bir çift olarak pinler, böylece biri diğeri olmadan geri gelemez. Her not ayrıca neyin değiştiğini listeler: önceki tag ile bu sürüm arasındaki commit'lerin **yalnızca başlıkları**, en yenisi en üstte, merge commit'ler ve commit gövdeleri hariç; iki dilde de açılış paragrafının hemen altındaki değişiklik başlığının ardında
 
 ---
 
 ## Lisans
 
-JTypeWriter, Apache Lisansı 2.0 ile lisanslanmıştır. Tam metin için [LICENSE](LICENSE), atıf bildirimleri için [NOTICE](NOTICE) dosyasına bakın. [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) paketlenen her bileşeni lisans kimliği, telif satırı ve kaynağıyla listeler; tam metinler [legal/](legal) altındadır. İkisi de fat JAR içinde `META-INF/THIRD-PARTY-NOTICES` ve `META-INF/licenses/` olarak, native imajda ise kök dizinde bulunur. Paketlenen JavaFX kütüphaneleri GPLv2 + Classpath Exception, GStreamer Lite ise LGPL-2.1-or-later altında kalır; OpenJDK çalışma zamanı kendi bildirimlerini `lib/runtime/legal/` altında taşır. Paketlenen tuş sesi (`src/main/resources/audio/keystroke.wav`) yazarın kendi eseridir, üçüncü taraf bir örnek içermez ve aynı Apache-2.0 lisansı kapsamındadır; kaynağı ve SHA-256 özeti [src/main/resources/audio/PROVENANCE.md](src/main/resources/audio/PROVENANCE.md) dosyasında kayıtlıdır. Paketlenen fontlar DejaVu Sans Condensed (regular ve bold, arayüz) ve DejaVu Sans Mono (editör, yazdırma ve PDF dışa aktarma) olup değiştirilmeden Bitstream Vera lisansı altındadır; monospace dosya ayrıca her dışa aktarılan PDF'e gömülür, buna kurulabilir gömme izni elverir. Kaynakları ve dosya özetleri [src/main/resources/fonts/PROVENANCE.md](src/main/resources/fonts/PROVENANCE.md) dosyasındadır.
+JTypeWriter, Apache Lisansı 2.0 ile lisanslanmıştır. Tam metin için [LICENSE](LICENSE), atıf bildirimleri için [NOTICE](NOTICE) dosyasına bakın. [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) paketlenen her bileşeni lisans kimliği, telif satırı ve kaynağıyla listeler; tam metinler [legal/](legal) altındadır. Aynı dosyalar fat JAR içinde `META-INF/THIRD-PARTY-NOTICES` ve `META-INF/licenses/` yolunda, native imajda ise kök dizinde durur. Paketlenen JavaFX kütüphaneleri GPLv2 + Classpath Exception, GStreamer Lite ise LGPL-2.1-or-later ile lisanslanmıştır; OpenJDK çalışma zamanı kendi bildirimlerini `lib/runtime/legal/` altında taşır. Paketlenen tuş sesi (`src/main/resources/audio/keystroke.wav`) yazarın kendi eseridir, üçüncü taraf bir örnek içermez ve aynı Apache-2.0 lisansı kapsamındadır; kaynağı ve SHA-256 özeti [src/main/resources/audio/PROVENANCE.md](src/main/resources/audio/PROVENANCE.md) dosyasında kayıtlıdır. Paketlenen fontlar DejaVu Sans Condensed (regular ve bold, arayüz) ve DejaVu Sans Mono (editör, yazdırma ve PDF dışa aktarma) olup değiştirilmeden Bitstream Vera lisansı altındadır; monospace dosya ayrıca her dışa aktarılan PDF'e gömülür ve kurulabilir gömme izni buna elverir. Kaynakları ve dosya özetleri [src/main/resources/fonts/PROVENANCE.md](src/main/resources/fonts/PROVENANCE.md) dosyasındadır.
 
 ---
 
@@ -699,6 +691,6 @@ JTypeWriter, Apache Lisansı 2.0 ile lisanslanmıştır. Tam metin için [LICENS
 
 1. Depoyu fork edin
 2. Bir özellik dalı oluşturun (`git checkout -b feature/yeni-ozellik`)
-3. Değişikliklerinizi Commit edin (`git commit -m 'Yeni özellik ekle'`)
+3. Değişikliklerinizi commit edin (`git commit -m 'Yeni özellik ekle'`)
 4. Dalı push edin (`git push origin feature/yeni-ozellik`)
 5. Bir Pull Request oluşturun

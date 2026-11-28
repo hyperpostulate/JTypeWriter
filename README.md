@@ -21,7 +21,7 @@ picked. Everything else stays out of the way until you ask for it.</p>
 
 <p align="center">Just want the download? <a href="https://hyperpostulate.github.io/JTypeWriter/">One page, no technical detail</a> - the rest of this file is for people who build it.</p>
 
-JTypeWriter opens a single plain-text document and then stays out of the way: no accounts, no cloud, no project format. Your text lives in the file you picked, in the encoding that file already had. The packaged download carries its own Java runtime, so nothing has to be installed first. It runs on Linux and Windows, and the interface speaks English, Turkish, German, French, Spanish and Italian.
+JTypeWriter opens a single plain-text document and then stays out of the way: no account, no cloud, no project format. Your text lives in the file you picked, in the encoding that file already had. The packaged download carries its own Java runtime, so you do not need to install Java first. It runs on Linux and Windows, and its interface speaks English, Turkish, German, French, Spanish and Italian.
 
 <p align="center">
   <img src="docs/media/hero-en.gif" alt="Typing in JTypeWriter's dark theme: the text grows in the editor while the status bar counts words, characters, keystrokes and words per minute" width="900">
@@ -31,12 +31,12 @@ JTypeWriter opens a single plain-text document and then stays out of the way: no
 
 ## What you get
 
-- **A draft you cannot wreck by accident.** YOLO mode turns off Backspace, Delete, Cut and Undo/Redo so you can only move forward. Every save is atomic, keeps rotating backups, and unsaved work is backed up every 30 seconds.
+- **A draft you cannot wreck by accident.** YOLO mode turns off Backspace, Delete, Cut and Undo/Redo so you can only move forward. Saves are atomic and keep rotating backups; unsaved work is backed up every 30 seconds.
 - **A safety net you can see.** The status bar confirms each automatic backup with its time, and after a crash the draft is offered back. Closing that prompt never deletes it.
-- **The feel of typing.** A typewriter keystroke when you type, backspace or delete - at a volume you set - plus three themes and six text colours, all switchable while you write.
+- **The feel of typing.** A typewriter click on every character you type and on Backspace or Delete, at a volume you set - plus three themes and six text colours, all switchable while you write.
 - **Numbers as you go.** Words, characters with and without spaces, lines, keystrokes, session time and a sustained words-per-minute figure that ignores your breaks.
-- **Only text on screen.** `F11` goes fullscreen, `Ctrl+T` hides the toolbar along with the command menu it hosts, and the window title tells you which document is open and whether it is saved.
-- **A session that comes back.** Language, theme, text colour, font size, last document with its caret and scroll position, and window geometry are restored on the next start.
+- **Only text on screen.** `F11` toggles fullscreen, `Ctrl+T` hides the toolbar along with the command menu it hosts, and the window title tells you which document is open and whether it is saved.
+- **A session that comes back.** Language, theme, text colour, font size, the last document with its caret and scroll position, and window geometry are restored on the next start.
 - **Nothing leaves your machine on its own.** No account, no telemetry, no startup check and no background request. The only outbound actions are ones you start: the e-mail link in the About card and `Help → Check for updates`, which reads the GitHub release page and nothing else.
 
 ---
@@ -80,7 +80,7 @@ The bottom bar shows, live:
 - Total keystrokes and session duration (`HH:MM:SS`).
 - Words per minute based on active typing time only, so breaks do not drag it down.
 - A save confirmation after `Ctrl+S` (`Saved 12:04`), and a separate one after every automatic backup (`Backup saved: 12:04`), so a real save is never confused with a recovery copy.
-- Text size of 13 px by default; double-click the bar to cycle small, medium and large, and the choice is remembered.
+- Status text is 13 px by default; double-click the bar to cycle small, medium and large, and the choice is remembered.
 
 The save confirmation disappears with the next edit; the backup confirmation stays until a real save replaces it or a new document is opened.
 
@@ -88,9 +88,10 @@ The save confirmation disappears with the next edit; the backup confirmation sta
 
 - `Ctrl+P` prints the document and `Ctrl+Shift+E` exports a PDF; both are also in the File menu.
 - Both use the **saved `.txt` file**, never the editor buffer: unsaved changes - or a document that was never saved - trigger a Save / Cancel prompt first, and Cancel means nothing is printed or exported.
-- The page is fixed: bundled DejaVu Sans Mono at 12 pt, black on white, A4 portrait with 20 mm margins. Theme, text colour and editor font size do not apply.
+- The type is fixed: bundled DejaVu Sans Mono at 12 pt, black on white. Theme, text colour and editor font size do not apply.
+- The exported PDF is A4 portrait with 20 mm margins; a print job uses the printer's own page and printable area.
 - The PDF is written by the application itself and embeds the same font, so its text stays selectable and copyable.
-- Print and PDF share one layout, so the sheet and the file break lines at the same place.
+- Print and PDF share one pagination model, so lines wrap by the same rule; where the printable widths differ, so do the break positions.
 - Failures open an alert; a completed print or a written file says nothing.
 
 ### Fullscreen & Toolbar
@@ -99,7 +100,7 @@ The save confirmation disappears with the next edit; the backup confirmation sta
 - `Ctrl+T` hides the toolbar - and with it the command menu that lives in it - so nothing but text is on screen.
 - The toolbar stays one row at every width: dropdown captions collapse to their bare values on narrow windows and no control is clipped or wrapped.
 - Every control is reachable with `Tab` in a fixed order and carries a tooltip in the UI language, including its shortcut where one exists ("Save (Ctrl+S)").
-- Shown or hidden state, fullscreen and the status bar size are remembered, and a change is saved the moment you make it.
+- Toolbar visibility, fullscreen and the status bar size are remembered, and a change is saved the moment you make it.
 - A window left in fullscreen comes back in fullscreen; leaving it later lands on the remembered position.
 
 ### Command Menu
@@ -129,7 +130,7 @@ The save confirmation disappears with the next edit; the backup confirmation sta
 - A card that is taller than a short window shrinks to it and scrolls instead of running past the edge.
 - Content is rebuilt on every opening and on a language switch, so an open card cannot stay in the previous language.
 - The welcome card's "don't show this again" checkbox is remembered; `File → Show Welcome Card` is the way back.
-- `File → Recent Files` lists the last ten documents, newest first. Rows show the file name, with the full path as their tooltip, and a document deleted outside the app drops off silently.
+- `File → Recent Files` lists the last ten documents, newest first. Rows show the file name, with the full path as the tooltip, and a document deleted outside the app drops off silently.
 - A recent row opens through the same unsaved-changes gate as Open - it is not a second way to discard the editor.
 
 ### Data Safety & Crash Recovery
@@ -139,7 +140,7 @@ The save confirmation disappears with the next edit; the backup confirmation sta
 - **Automatic backups.** Unsaved work is snapshotted every 30 seconds and whenever the window loses focus; the status bar confirms each one with its time.
 - **Recovery after a crash.** A surviving draft is offered at the next start: restore, discard, or later. Closing that prompt never deletes anything.
 - **Deleting is the exception.** A draft is deleted only when the close prompt was answered - the document was saved, or you explicitly chose to discard it. Any other exit keeps it for the next start.
-- **A backup cannot roll a document back.** If the file on disk is newer than the draft, the text is still restored, but without its original path, so saving forces Save As.
+- **A recovered draft cannot roll a document back.** If the file on disk is newer than the draft, the text is still restored, but without its original path, so saving forces Save As.
 - **Failures are visible.** A backup that cannot be written shows a status bar warning until a write succeeds again and explains itself in one dialog. A failed draft delete gets its own brief warning and no dialog.
 - **Document awareness.** The title shows the document name, a `*` while there are unsaved changes and the `[YOLO]` badge while the mode is on.
 - **A new document is a real decision.** `Ctrl+N` asks the same save / discard / cancel question, and undo history stops at the document boundary.
@@ -162,13 +163,13 @@ The save confirmation disappears with the next edit; the backup confirmation sta
 
 ### Opening Documents from Outside the App
 
-- `JTypeWriter notes.txt` opens that document, and a file association or double-click hands the same path through the same code.
+- `JTypeWriter notes.txt` opens that document. No file association is registered, so naming the file on the command line is how a document is opened from outside the app.
 - Only one file can be named: a second argument is refused with a dialog that names it.
 - A missing path, a folder or an unparsable argument is reported in the UI language instead of falling back to an empty editor.
 - With no argument the welcome card appears, unless you turned it off with its own checkbox.
 - A recovered draft wins over the command-line document: it is the only copy of that text, while the named file is still on disk.
 - **Drag and drop works the same way.** Drop a `.txt` or `.md` anywhere on the window and it opens through the same gate as Open, including the save prompt.
-- Zero files, several files, a folder, a PDF or a file that vanished before the drop are each refused with a dialog naming what was dropped.
+- A drop that is empty, names several files, a folder or a PDF, or names a file that vanished before the drop is refused with a dialog that says what was dropped.
 
 ### Single Instance
 
@@ -184,7 +185,7 @@ The save confirmation disappears with the next edit; the backup confirmation sta
 
 `Ctrl+Shift+T` cycles Dark → Sepia → Light; the toolbar's Theme dropdown and `View → Theme` pick any of them directly. Themes can be changed while you write, and the status bar text meets WCAG AA contrast (at least 4.5:1) in all three.
 
-### Text Colors
+### Text Colours
 
 Six colours - Default, Sage, Lavender, Sand, Steel, Rose. `Ctrl+Shift+C` cycles; the toolbar and `View → Text Color` pick directly.
 
@@ -194,19 +195,19 @@ Six colours - Default, Sage, Lavender, Sand, Steel, Rose. `Ctrl+Shift+C` cycles;
 
 ### Supported Languages
 
-Six languages: English, Turkish, German, French, Italian and Spanish. Toolbar, menus, dialogs, cards, the window title and the status bar update immediately when the language is switched, and every date and time is rendered in that language's own format.
+Six languages: English, Turkish, German, French, Spanish and Italian. Toolbar, menus, dialogs, cards, the window title and the status bar update immediately when the language is switched, and every date and time is rendered in that language's own format.
 
 ---
 
 ## Your Data
 
-Everything JTypeWriter keeps stays on your machine. There is no account and no telemetry, and the application sends nothing unless you ask it to: the only two outbound actions are the e-mail link in the About card, which hands a `mailto:` address to your own mail client, and `Help → Check for updates`, which requests the GitHub release page for this repository and sends no document, file name or preference. Like any HTTPS request, GitHub sees the machine's IP address and the application version in the `User-Agent` header.
+Everything JTypeWriter stores stays on your machine. There is no account and no telemetry, and the application sends nothing unless you ask it to: the only two outbound actions are the e-mail link in the About card, which hands a `mailto:` address to your own mail client, and `Help → Check for updates`, which requests the GitHub release page for this repository and sends no document, file name or preference. Like any HTTPS request, GitHub sees the machine's IP address and the application version in the `User-Agent` header.
 
 - **Where it lives:** `~/.jtypewriter/` - preferences, recovery drafts, logs and the single-instance lock.
 - **Drafts contain your text.** Each recovery draft holds the unsaved document verbatim; a draft you postponed survives a clean exit and is offered again on the next start.
-- **Backups sit next to your documents.** An overwrite keeps `<document>.bak`, `.bak.1` and `.bak.2`, and a save stages a temporary `jtw-*.tmp` file beside the document before renaming it into place. Both contain document text, which is why a document can take four times its size on disk - and briefly up to six times while it is being saved. The first save says so once.
+- **Backups sit next to your documents.** An overwrite keeps `<document>.bak`, `.bak.1` and `.bak.2`, and a save stages a temporary `jtw-*.tmp` file beside the document before renaming it into place. All of these hold the document's text, so a saved document can occupy four times its size on disk - and briefly up to six times while a save is being written. The first save says so once.
 - **Logs** rotate through three files of up to one megabyte each and hold file paths, error messages and stack traces.
-- **Recovery drafts are cleaned up.** Postponed drafts expire after 30 days and the parked set is capped at 10 files / 64 MiB, while an active draft is never expired - it may belong to another running instance.
+- **Recovery drafts are cleaned up.** Postponed drafts expire after 30 days and the parked set is capped at 20 files / 64 MiB, while an active draft is never expired - it may belong to another running instance.
 - **Deleting all of it:** quit the application first - otherwise the log handler and the lock are recreated - then delete `~/.jtypewriter` and any `<document>.bak*` or leftover `jtw-*.tmp` next to your documents. There is no in-app "delete all data" command, and uninstalling the application does not remove this data.
 
 Exact file names, encodings and limits are in [Data on disk](#data-on-disk).
@@ -262,7 +263,7 @@ with the `SHA256SUMS` file that lets you verify it.
 
 | Requirement | Version |
 |-------------|---------|
-| Packaged application | No Java required (bundled JDK runtime) |
+| Packaged application | No Java required (bundled runtime) |
 | Building from source / fat JAR | Java 25+, Maven 3.8+ |
 
 ### Build and run
@@ -286,25 +287,24 @@ mvn clean package                    # Build + tests + thin JAR + fat JAR
 ./scripts/smoke-appimage.sh --skip-build  # Start the built image; install, launch and remove the .deb
 ./scripts/capture-hero-gif.sh        # Re-record the README's hero GIF from the packaged image
 mvn test -Dtest=SessionStatsTest     # Run a single test class
-mvn test -Dtest=FileServiceTest      # Run a single test class
 ```
 
-Packaging produces two JARs: a thin one (application classes only) and a
-`jar-with-dependencies` that bundles JavaFX together with its native libraries.
-Because those natives come from the build machine, the fat JAR runs only on the
-platform it was built on - it is a convenience artifact for `java -jar`, not a
-cross-platform distribution and not what the native image ships.
-`scripts/package.sh` builds a native image, and because it selects the host
-platform it has to be run on each target platform - the release workflow runs it
-once per OS. `mvn javafx:run` is the development entry point.
+Packaging produces two JARs: a thin one holding only the application classes, and
+a `jar-with-dependencies` that bundles JavaFX with its native libraries. Those
+natives come from the build machine, so the fat JAR runs only on the platform
+where it was built. It is a convenience for `java -jar`, not a cross-platform
+distribution, and it is not what the native image ships. `scripts/package.sh`
+builds that native image and selects the host platform, so it must run once on
+each target platform; the release workflow does exactly that. `mvn javafx:run`
+is the development entry point.
 
-The native image is assembled from three parts, none of which is a fat JAR:
+The native image is assembled from three parts, none of them a fat JAR:
 
 - the thin JAR, which is the application;
 - a runtime built by `jlink` from a measured module list
   (`java.base`, `java.desktop`, `java.logging`, `java.scripting`,
-  `jdk.unsupported`), so the image no longer carries a compiler, a JShell, a
-  console or the whole JDBC/XML tail of the host JDK;
+  `jdk.unsupported`), so the image carries no compiler, JShell, console or the
+  JDBC/XML tail of the host JDK;
 - the JavaFX module jars, placed in `lib/javafx` and resolved with
   `--module-path`/`--add-modules`, so JavaFX is a set of named modules instead
   of classes loaded from the unnamed module. The jars are bundled rather than
@@ -312,28 +312,19 @@ The native image is assembled from three parts, none of which is a fat JAR:
   of a modular jar, and JavaFX keeps its `.so` files at the jar root, so a
   linked JavaFX would start with a missing `libglassgtk3.so`. Their GPL text
   travels beside them in `lib/javafx/legal/`. The script writes that directory
-  itself rather than passing it to jpackage's `--app-content`: on Linux that
-  option copied the whole tree, on Windows the same invocation produced an
-  image whose `lib/javafx` held the jars but not `legal/`, so the license
-  silently disappeared from the Windows installer. The launcher option names it
-  relative to `$APPDIR` (`$APPDIR/../javafx` on Linux, `$APPDIR/../lib/javafx`
-  on Windows, both landing on `<image>/lib/javafx`), **not** through
-  `$ROOTDIR`: that macro is expanded from `imageRoot`, which the launcher only
-  sets while it runs from a plain app image, so in an installed `.deb` it
-  expands to nothing and the module path became `/lib/javafx`.
+  itself rather than leaving it to jpackage, and the launcher names the module
+  path relative to `$APPDIR` (`$APPDIR/../javafx` on Linux,
+  `$APPDIR/../lib/javafx` on Windows, both landing on `<image>/lib/javafx`), so
+  the same layout resolves from an unpacked image and from an installed `.deb`.
 
-The effect is measured, not asserted: the application image went from 147 MiB to
-73 MiB, the `.deb` from 48 MiB to 44 MiB, and the launch log's
-`Unsupported JavaFX configuration: classes were loaded from 'unnamed module'`
-warning is gone.
+The application image is about 73 MiB, and the `.deb` is about 44 MiB.
 
-`--installer` wraps that image into the platform installer (`.deb`, `.msi`) for
-Linux and Windows - the same command the CI workflow runs. Every release
-publishes both channels for each platform, the installer and a portable
-`.tar.gz`; which one becomes the product default is still an open decision, so
-`--installer` is one supported path, not the decided one. The application version
-has a single source of truth: `pom.xml`. The script reads it back from the built
-artifact and validates it against jpackage's rules.
+`--installer` wraps that image into the platform installer (`.deb` on Linux,
+`.msi` on Windows) - the same command the CI workflow runs. Every release
+publishes both channels for each platform: the installer and a portable
+`.tar.gz`. The application version has a single source of truth, `pom.xml`; the
+script reads it back from the built artifact and validates it against
+jpackage's rules.
 
 `scripts/verify-artifacts.sh` closes the other half of that loop: it compares the
 checked-in payload (`LICENSE`, `NOTICE`, `THIRD-PARTY-NOTICES`, `legal/`, the thin
@@ -356,26 +347,25 @@ installed-package code path; on Windows it starts the image
 and requires the jpackage launcher to stay alive. Every launch it performs also
 checks the log for `unnamed module`, which is the one symptom of JavaFX being
 back on the classpath. The CI `smoke` job runs it on both legs against the
-artifact the build job produced, so "packaged" is no longer shipped untested.
+artifact the build job produced, so the packaged application is exercised
+before release.
 
 A wrong toolchain stops the build before it starts: `maven-enforcer-plugin` runs
 at the `validate` phase, requires a JDK at least as new as `java.version` in
 `pom.xml` (25) and Maven 3.8 or newer, and names the missing piece in one line
 instead of failing later with a compiler error about `release 25`.
 
-The launcher, window and taskbar icon is generated from the single source of the
-artwork, `src/main/resources/icons/jtypewriter.svg`: `scripts/generate-icons.py`
-regenerates the PNG set plus the Windows `.ico` together with
-`icons.manifest`, and `scripts/package.sh` picks the right format per platform.
-`--check` compares every asset's hash against the manifest, which catches the
-one failure that matters - the artwork was edited and nobody re-ran the
-script - on any machine, because it needs no rasteriser. `--render` is the
-stronger, machine-local proof: it re-rasterises the SVG and compares pixels with
-the committed assets (a perfect match is 0.00% difference, and it still fails on
-a deliberate palette tweak at 0.33%). The script accepts either ImageMagick 7's
-`magick` driver or the legacy `convert` of version 6, so regenerating works on a
-developer machine and on a runner whose distribution still packages ImageMagick
-6.
+The launcher, window and taskbar icons are generated from the single source of
+the artwork, `src/main/resources/icons/jtypewriter.svg`:
+`scripts/generate-icons.py` regenerates the PNG set plus the Windows `.ico`
+together with `icons.manifest`, and `scripts/package.sh` picks the right format
+per platform. `--check` compares every asset's hash against the manifest, which
+catches the one failure that matters - the artwork was edited and nobody re-ran
+the script - on any machine, because it needs no rasteriser. `--render` is the
+stronger, machine-local check: it re-rasterises the SVG and compares pixels with
+the committed assets. The script accepts either ImageMagick 7's `magick` driver
+or the legacy `convert` of version 6, so regenerating works on a developer
+machine and on a runner whose distribution still packages ImageMagick 6.
 
 The animated screenshot at the top of this document is recorded the same way, by
 one command rather than by hand: `scripts/capture-hero-gif.sh` starts the
@@ -408,8 +398,8 @@ Localised text lives in one bundle per language, under `src/main/resources/`:
 | Turkish | `messages_tr.properties` | `TR` |
 | German | `messages_de.properties` | `DE` |
 | French | `messages_fr.properties` | `FR` |
-| Italian | `messages_it.properties` | `IT` |
 | Spanish | `messages_es.properties` | `ES` |
+| Italian | `messages_it.properties` | `IT` |
 
 ### Data on disk
 
@@ -425,7 +415,7 @@ JTypeWriter's own data lives under `~/.jtypewriter/`; backups and temporaries si
 
 - A draft is a small header plus the text. The header records the absolute path the text came from, Base64-encoded so separators and newlines survive - encoding, not encryption - so a draft can outlive the document it came from.
 - The recovery scan reads plain files only: a symlink named like a draft is ignored rather than followed, and a file above 64 MiB is skipped instead of being loaded at startup.
-- Parked drafts expire after 30 days and the parked set is capped at 10 files / 64 MiB; an active `draft-<uuid>.jtw` is never expired, because it may belong to another running instance.
+- Parked drafts expire after 30 days and the parked set is capped at 20 files / 64 MiB; an active `draft-<uuid>.jtw` is never expired, because it may belong to another running instance.
 - A settings file that cannot be parsed is moved aside as `settings.properties.corrupt` and kept for diagnostics.
 
 ### Architecture
@@ -653,7 +643,7 @@ mvn test -Dtest=SessionStatsTest#wordCountIsCorrect
 | `PdfExportTest` | The PDF writer against the file it emits: header and trailer, every xref offset landing on its `<n> 0 obj`, every stream's `/Length` matching its bytes (Flate streams inflated), an A4 `/MediaBox`, one page per layout page, the embedded `/FontFile2` inflating to the bundled monospace TTF byte for byte, `/ToUnicode` mapping glyphs back to code points (Turkish characters included), the white sheet and black text painted in every content stream, and two renders of the same text being byte-identical |
 | `TrueTypeFontTest` | The minimal TTF reader behind export and print: `unitsPerEm`, a positive glyph count, 'A' and 'ş' mapping to real glyphs, equal advances for 'i' and 'W' proving the face is monospaced, a positive ascent, and non-font bytes rejected instead of parsed as garbage |
 | `PackagingNoticesTest` | The packaging contract: `META-INF/THIRD-PARTY-NOTICES` and all three license texts are on the classpath, the notice names every bundled component with its real SPDX id, states that FFmpeg is not distributed, stays LF-only within 100 columns, and is byte-identical to the checked-in file so a stale build output cannot pass |
-| `ContrastRatioTest` | WCAG contrast maths (black-on-white 21:1, identical colours 1:1, the 4.5 boundary) and CSS-parsing guards that fail the build if status text, the autosave warning, the toolbar text, a plain popup row or the default editor text drops below AA or 13 px (or a theme declares a token `base.css` never reads), the focus ring drops below 3:1, highlighted popup-row text drops below AA, the popup cell font size drifts from the closed combo's, the focus colour becomes transparent again, or a non-existent JavaFX CSS property (`-fx-letter-spacing`, `-fx-transition`) returns |
+| `ContrastRatioTest` | WCAG contrast maths (black-on-white 21:1, identical colours 1:1, the 4.5 boundary) and CSS-parsing guards that fail the build if status text, the autosave warning, the toolbar text, a plain popup row or the default editor text falls below AA or 13 px (or a theme declares a token `base.css` never reads), the focus ring falls below 3:1, highlighted popup-row text falls below AA, the popup cell font size drifts from the closed combo's, the focus colour is transparent, or a theme declares a JavaFX CSS property that does not exist (`-fx-letter-spacing`, `-fx-transition`) |
 | `CiGatesTest` | The CI gate contract: the shared workflow really invokes the icon freshness check and the artifact verification, the icon check runs before the build and on both OS legs without re-rasterising, the artifact check runs after packaging, that artifact gate stays on the Linux leg (it unpacks the `.deb`), both `maven.yml` and `release.yml` call the shared workflow rather than keeping their own step lists, and the release downloads only the normalised `dist/` assets |
 | `ReadmeMediaTest` | The README screenshots are real: every `docs/media` reference exists and is not empty, each half shows the recording of its own UI language, every image tag carries `alt` text, the hero animation sits above the feature list, the GIF is document-sized and inside its byte budget, nothing lands in `src/main/resources/icons`, and `capture-hero-gif.sh` still produces the files the READMEs show |
 | `SitePageTest` | The introduction page in `site/` and its publisher: every sentence, screenshot and `alt` text exists in both languages and the language switch is a radio group with real labels, the page loads no third-party stylesheet, script or image and links nowhere but GitHub, the download button follows `/releases/latest` instead of a hard-coded version, and the deploy job borrows `docs/media` recordings, declares its Pages permissions and ignores the staged copy |
@@ -669,28 +659,28 @@ mvn test -Dtest=SessionStatsTest#wordCountIsCorrect
 | `AudioAssetTest` | The bundled keystroke sample is a release asset: on the classpath, its format and SHA-256 match `PROVENANCE.md`, it is an audible transient rather than silence, and the provenance states authorship and licence |
 | `SoundLevelTest` | The volume ladder: rungs ascend from silence to full, only `OFF` is silent, and an off-ladder persisted volume resolves to its nearest rung |
 | `SoundPolicyTest` | Which keystrokes click: typing a character clicks, an undefined character is silent, only the deleting keys click on press, and a shortcut chord is silent whatever its key |
-| `StatsPerfHarnessTest` | The ceiling behind the incremental counters: one real `StatsBarModel.refresh` (formatting included) on a 10 MiB document stays under 50 ms in CI. The whole-text version measured ~164 ms once a second, so an O(n) refresh coming back fails the build |
+| `StatsPerfHarnessTest` | The ceiling behind the incremental counters: one real `StatsBarModel.refresh` (formatting included) on a 10 MiB document stays under 50 ms in CI, and a whole-text refresh would exceed that ceiling and fail the build |
 | `FxThreadIoTest` | The FX-thread invariant without starting a toolkit: opening, saving and autosaving reach the disk through `IoExecutor` only (`fxThreadTasks()` stays zero), a clean autosave tick never copies the document text, and text typed while a save is in flight stays dirty afterwards |
 | `RecoveryTargetPathTest` | The guard between a recovery draft's header and the next save: the path must be absolute, canonical, under an allowed root and outside the app's own data directory. A relative path, a traversal escape, a dangling symlink or a path without allowed roots is dropped (fail closed) while the recovered text is still offered |
 
 ### CI/CD
 
-GitHub Actions workflows: build and test on every push and pull request to `main` (`.github/workflows/maven.yml`), release on a version tag (`.github/workflows/release.yml`). Neither defines the gates itself: both call the shared `.github/workflows/verify-build.yml`, so a tag runs the same icon check, locale runs, byte comparison and smoke launch a branch does.
+GitHub Actions workflows: build and test on every push and pull request to `main` (`.github/workflows/maven.yml`), release on a version tag (`.github/workflows/release.yml`). Neither defines the gates itself: both call the shared `.github/workflows/verify-build.yml`, so a tag runs the same icon check, locale runs, byte comparison and smoke launch as a branch.
 
 - **Trigger**: Runs on every push and pull request to `main`
 - **Environment**: Ubuntu and Windows (build matrix)
 - **JDK**: Temurin 25
 - **Command**: `mvn -B package` (build + tests), then `scripts/package.sh --skip-build --installer`
-- **Gates**: `scripts/generate-icons.py --check` runs before the build on both OS legs: it compares every icon's hash with `icons.manifest`, so a committed asset that no longer matches the canonical artwork fails in a minute rather than shipping. It verifies hashes rather than re-rasterising on purpose - ImageMagick encodes the same pixels to different bytes on different builds, so a byte or pixel comparison in CI would compare toolchains, not artwork. `scripts/verify-artifacts.sh --skip-build` runs after packaging (Linux leg, because it unpacks the `.deb` with `dpkg-deb`) and re-proves the byte-for-byte comparison between the repository payload, the application image and the installer payload. A separate `smoke` job then consumes the packaged artifact and runs `scripts/smoke-appimage.sh --skip-build` on both OS legs: Linux starts the image under Xvfb and installs, launches and purges the `.deb`; Windows requires the launcher to stay alive
+- **Gates**: `scripts/generate-icons.py --check` runs before the build on both OS legs and compares every icon's hash with `icons.manifest`, so an asset that no longer matches the canonical artwork fails quickly instead of shipping. It verifies hashes rather than re-rasterising on purpose: ImageMagick encodes the same pixels to different bytes on different builds, so a byte or pixel comparison in CI would compare toolchains, not artwork. `scripts/verify-artifacts.sh --skip-build` runs after packaging on the Linux leg, because it unpacks the `.deb` with `dpkg-deb`, and proves the byte-for-byte comparison between the repository payload, the application image and the installer payload. A separate `smoke` job then consumes the packaged artifact and runs `scripts/smoke-appimage.sh --skip-build` on both OS legs: Linux starts the image under Xvfb and installs, launches and purges the `.deb`; Windows requires the launcher to stay alive
 - **Locales**: the test suite also runs under Turkish and German system locales, so i18n regressions (e.g. a language that silently resolves to the system language) cannot slip through
 - **Artifacts**: native application image plus a platform installer (`.deb` / `.msi`) per OS
-- **Releases**: pushing a `v*` tag that matches the `pom.xml` version builds both platforms and publishes them to a GitHub Release together with a `SHA256SUMS` file, so the binaries no longer live in Actions artifacts that expire after a few days. The same workflow can be started by hand as a **dry run**: `prepare`, both OS builds, the asset/source/checksum assembly, the five-asset assertion and the release-note rendering all run, but publication is replaced by an artifact holding exactly the assembled set. A manual run cannot publish - a release from a branch tip could not be reproduced from its tag - so `dry_run` defaults to true and asking for false is refused in `prepare`. A published release is a normal release, not a pre-release: `v1.1.0` dropped `--prerelease` together with the early-access sentence in the note, because the project now publishes a version it calls ready to use. The flag and the sentence are two claims about the same thing, so `ReleaseNotesTest` pins them as a pair - no flag in the publish step and no early-build wording in either half of the note - and one cannot come back without the other. Each note also lists what changed: the commit **subjects** between the previous tag and this one, newest first, merge commits and commit bodies excluded, under a change heading in both halves right below the opening paragraph
+- **Releases**: pushing a `v*` tag that matches the `pom.xml` version builds both platforms and publishes them to a GitHub Release together with a `SHA256SUMS` file, so released binaries do not depend on Actions artifacts that expire. The same workflow can be started by hand as a **dry run**: `prepare`, both OS builds, the asset/source/checksum assembly, the five-asset assertion and the release-note rendering all run, but publication is replaced by an artifact holding exactly the assembled set. A manual run cannot publish - a release from a branch tip could not be reproduced from its tag - so `dry_run` defaults to true and asking for false is refused in `prepare`. A published release is a normal release, not a pre-release: the publish step carries no `--prerelease` flag and neither half of the note carries early-build wording, a pair `ReleaseNotesTest` pins so one cannot return without the other. Each note also lists what changed: the commit **subjects** between the previous tag and this one, newest first, merge commits and commit bodies excluded, under a change heading in both halves right below the opening paragraph
 
 ---
 
 ## License
 
-JTypeWriter is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for attribution notices. [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) lists every bundled component with its license id, copyright line and source, and the full texts sit in [legal/](legal); both ship inside the fat JAR as `META-INF/THIRD-PARTY-NOTICES` and `META-INF/licenses/`, and at the root of the native image. The bundled JavaFX libraries stay under GPLv2 with the Classpath Exception and GStreamer Lite under LGPL-2.1-or-later; the OpenJDK runtime carries its own notices under `lib/runtime/legal/`. The bundled keystroke sound (`src/main/resources/audio/keystroke.wav`) is the author's own work, contains no third-party sample, and is covered by the same Apache-2.0 licence; its provenance and SHA-256 are recorded in [src/main/resources/audio/PROVENANCE.md](src/main/resources/audio/PROVENANCE.md). The bundled fonts are DejaVu Sans Condensed (regular and bold, the UI chrome) and DejaVu Sans Mono (the editor, printing and PDF export), unmodified, under the Bitstream Vera licence; the monospace file is also embedded in every exported PDF, which its installable-embedding permission allows. Their provenance and file hashes are in [src/main/resources/fonts/PROVENANCE.md](src/main/resources/fonts/PROVENANCE.md).
+JTypeWriter is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for attribution notices. [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES) lists every bundled component with its license id, copyright line and source, and the full texts sit in [legal/](legal); the same files ship inside the fat JAR as `META-INF/THIRD-PARTY-NOTICES` and `META-INF/licenses/`, and at the root of the native image. The bundled JavaFX libraries are licensed under GPLv2 with the Classpath Exception, and GStreamer Lite under LGPL-2.1-or-later; the OpenJDK runtime carries its own notices under `lib/runtime/legal/`. The bundled keystroke sound (`src/main/resources/audio/keystroke.wav`) is the author's own work, contains no third-party sample, and is covered by the same Apache-2.0 licence; its provenance and SHA-256 are recorded in [src/main/resources/audio/PROVENANCE.md](src/main/resources/audio/PROVENANCE.md). The bundled fonts are DejaVu Sans Condensed (regular and bold, the UI chrome) and DejaVu Sans Mono (the editor, printing and PDF export), unmodified, under the Bitstream Vera licence; the monospace file is also embedded in every exported PDF, which its installable-embedding permission allows. Their provenance and file hashes are in [src/main/resources/fonts/PROVENANCE.md](src/main/resources/fonts/PROVENANCE.md).
 
 ---
 

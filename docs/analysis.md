@@ -177,9 +177,8 @@ benimsenme, elde tutma ve sürdürülme** aşamalarındaki gerçek sürtünmeler
 - **Dosya ilişkilendirmesi yok.** `package.sh` yalnızca `--linux-shortcut` ve
   `--win-menu/--win-shortcut` kullanıyor; `--file-associations` veya `.desktop`
   `MimeType` girdisi yok. Yani `.txt`/`.md` çift tıklaması JTypeWriter'ı
-  açmıyor. README ise "bir dosya ilişkilendirmesi ya da çift tıklama aynı yolu
-  aynı koddan geçirir" diyor — bu, **kurulumun sağlamadığı bir şeyi vaat eden**
-  bir doğruluk riski.
+  açmıyor. README artık bunu açıkça yazıyor ("dosya ilişkilendirmesi
+  kurulmaz"), yani yanlış vaat kalmadı; eksik olan ürünün kendisi.
 - **Tek örnek, ama devir yok.** İkinci başlatma kendi penceresini açmıyor, uyarı
   verip çıkıyor; çalışan pencereye dosya **aktarmıyor** (IPC/socket yok). Dosya
   ilişkilendirmesi eklense bile, uygulama açıkken ikinci bir dosyaya çift
@@ -266,15 +265,17 @@ benimsenme, elde tutma ve sürdürülme** aşamalarındaki gerçek sürtünmeler
 - **JPMS modül tanımı yok.** `module-info.java` bulunmuyor; uygulama sınıf
   yolunda çalışıyor. Sorun değil, ama jlink/dağıtım hikâyesini el yapımı tutuyor.
 
-### 3.5 Dokümantasyon doğruluğu — küçük ama güvenilirlik maliyeti olan açıklar
+### 3.5 Dokümantasyon doğruluğu — sayıyı pinleyen test yok
 
-- **Kurtarma taslağı sayısı iki yerde farklı.** README (EN ve TR) "park edilmiş
-  küme 10 dosya / 64 MiB ile sınırlıdır" diyor; `RecoveryRetention.MAX_FILES`
-  ve onu pinleyen test **20** diyor. Kullanıcıya veri politikası anlatan bir
-  cümlede yanlış sayı, ürünün en güçlü olduğu eksende güven kaybı.
-- **Dosya ilişkilendirmesi iddiası** (bkz. 3.1) kurulumla eşleşmiyor.
-- Bu iki madde, "dokümantasyon testle pinlenir" disiplininin kapsamadığı
-  boşlukları gösteriyor: `ReadmeTestTableTest` test sayısını, `ReadmeMediaTest`
+- **Kurtarma taslağı sayısı düzeltildi, ama yalnızca elle.** README (EN ve TR)
+  artık "park edilmiş küme 20 dosya / 64 MiB ile sınırlıdır" diyor ve bu,
+  `RecoveryRetention.MAX_FILES` ile uyumlu; ancak ikisini birbirine bağlayan bir
+  test yok, yani sabit bir sonraki değişiklikte aynı hata sessizce geri gelir.
+- **Dosya ilişkilendirmesi iddiası da düzeltildi** (bkz. 3.1): README artık
+  ilişkilendirme olmadığını söylüyor. Kalan risk, aynı sınıftan başka bir
+  cümlenin kodsuz kalması.
+- Bu iki düzeltme, "dokümantasyon testle pinlenir" disiplininin kapsamadığı
+  boşluğu gösteriyor: `ReadmeTestTableTest` test sayısını, `ReadmeMediaTest`
   görselleri, `SitePageTest` site metinlerini koruyor; ama README'nin **sayısal
   ürün politikaları** ile kod sabitleri arasında bir test yok.
 
@@ -411,8 +412,10 @@ Tek bir sürümde bitecek, dış bağımlılığı yönetilebilir paket:
 4. **Windows kod imzalama altyapısı** — sertifika temini dış bağımlılık;
    pipeline hazırlanır, sertifika yoksa yayın imzasız olarak açıkça işaretlenir.
 5. **winget manifestosu** — ilk paket yöneticisi kanalı.
-6. **Dokümantasyon doğruluğu** — README'deki taslak sayısı ve dosya
-   ilişkilendirmesi cümleleri koda uydurulur; bu iki iddia için test eklenir.
+6. **Dokümantasyon doğruluğu** — README'nin sayısal ürün politikaları
+   (`RecoveryRetention.MAX_FILES`, geri yükleme süresi) ile kod sabitlerini
+   karşılaştıran bir test eklenir; dosya ilişkilendirmesi cümlesi ise P4-A'nın
+   kendisiyle birlikte değişir.
 
 P4.0 çıkış kriterleri (ölçülebilir):
 
@@ -421,9 +424,10 @@ P4.0 çıkış kriterleri (ölçülebilir):
 - Kurulumdan sonra `.txt` çift tıklaması JTypeWriter'ı açıyor.
 - Uygulama açıkken ikinci bir `.txt` çift tıklaması mevcut pencereye düşüyor.
 - `winget install` çalışıyor.
-- README'deki kurtarma politikası ile `RecoveryRetention` aynı sayıyı söylüyor
-  ve bu bir testle pinli.
-- README'deki dosya ilişkilendirme iddiası artık kurulumla eşleşiyor.
+- README'deki kurtarma politikası ile `RecoveryRetention.MAX_FILES` aynı
+  sayıyı söylüyor ve bu bir testle pinli.
+- Dosya ilişkilendirmesi eklendiğinde README'nin bunu anlatan cümlesi de
+  kurulumla aynı anda değişiyor.
 
 ### 5.5 P4'e girilmeyecek koşullar
 
