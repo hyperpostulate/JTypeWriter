@@ -64,11 +64,15 @@ body {
     border-bottom: 1px solid var(--edge);
 }
 
+/* Everything on the page is centred, the header row included: the wordmark and
+   the language switch sit together in the middle. `space-between` was the old
+   layout and left the page with two competing axes, which is what made the
+   content underneath look off-centre even when it was not. */
 .masthead-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: center;
+    gap: 1.25rem;
     padding-block: 1rem;
 }
 
@@ -127,6 +131,7 @@ body {
 
 .hero {
     padding-block: 4.5rem 2.5rem;
+    text-align: center;
 }
 
 h1 {
@@ -138,9 +143,12 @@ h1 {
     letter-spacing: -0.01em;
 }
 
+/* The measure still caps how long a line is - centring text does not make a
+   90-character line readable - so these blocks keep their width limit and only
+    change where they sit inside it. */
 .tagline {
     max-width: var(--measure);
-    margin: 1rem 0 0;
+    margin: 1rem auto 0;
     font-family: var(--display);
     font-size: clamp(1.25rem, 3vw, 1.6rem);
     font-style: italic;
@@ -149,7 +157,7 @@ h1 {
 
 .lede {
     max-width: var(--measure);
-    margin: 1.1rem 0 0;
+    margin: 1.1rem auto 0;
     color: var(--text);
 }
 
@@ -175,7 +183,7 @@ h1 {
 
 .hint {
     max-width: var(--measure);
-    margin: 1rem 0 0;
+    margin: 1rem auto 0;
     font-size: 0.9rem;
     color: var(--muted);
 }
@@ -210,11 +218,16 @@ figcaption {
     font-family: var(--display);
     font-size: clamp(1.5rem, 4vw, 2rem);
     font-weight: 400;
+    text-align: center;
 }
 
+/* Two columns of two cards, and no more: `auto-fit` collapsed the grid to a
+   single column as soon as the shell was narrow, which is the shape the page
+   should keep until a phone genuinely cannot hold two. `min(20rem, 100%)` is
+   what stops a 20rem minimum from overflowing at 320 px. */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
@@ -226,6 +239,10 @@ figcaption {
     border: 1px solid var(--edge);
     border-radius: 0.4rem;
     background: var(--surface);
+    /* The card box stays a rectangle; only its contents are centred, so the
+       four cards keep their 2x2 rhythm instead of turning into an uneven grid
+       of differently sized blocks. */
+    text-align: center;
 }
 
 .card h3 {
@@ -246,10 +263,12 @@ figcaption {
 .get {
     padding-block: 4rem 5rem;
     border-top: 1px solid var(--edge);
+    text-align: center;
 }
 
 .get p {
     max-width: var(--measure);
+    margin-inline: auto;
 }
 
 /* --- footer ------------------------------------------------------------ */
@@ -259,6 +278,7 @@ footer {
     border-top: 1px solid var(--edge);
     font-size: 0.88rem;
     color: var(--muted);
+    text-align: center;
 }
 
 footer p {
@@ -271,10 +291,13 @@ footer p {
 
    A wrapping flex row rather than inline text with "·" between the items: on a
    narrow screen the address drops to its own line, and a separator span stayed
-   behind at the end of the previous one. A gap cannot be orphaned. */
+   behind at the end of the previous one. A gap cannot be orphaned. Centred with
+   the rest of the page, and every line centres independently, so a wrapped
+   address does not drag its neighbours off centre. */
 footer .legal {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: baseline;
     column-gap: 0.75rem;
 }
