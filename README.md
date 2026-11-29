@@ -370,14 +370,15 @@ machine and on a runner whose distribution still packages ImageMagick 6.
 The animated screenshot at the top of this document is recorded the same way, by
 one command rather than by hand: `scripts/capture-hero-gif.sh` starts the
 packaged application on a throwaway `user.home` inside Xvfb, types a fixed
-sample paragraph in the requested language, and writes `docs/media/hero-en.gif`
-or `docs/media/hero-tr.gif`. The inputs - window geometry, dark theme, typing
-rate, target length - are constants in the script, so re-running it after a
-toolbar change produces a comparable recording instead of a new opinion. It is
-not part of the icon manifest: a GIF's bytes depend on the encoder version, so a
-hash there would compare ffmpeg builds rather than the product. `ReadmeMediaTest`
-keeps the links, the language pairing, the `alt` text and the size budget
-honest.
+sample paragraph in the requested language, and writes one `hero-<language>.gif`
+into `docs/media` - one clip per language, the same paragraph translated, so
+every reader sees a toolbar in their own language. The inputs -
+window geometry, dark theme, typing rate, target length - are constants in the
+script, so re-running it after a toolbar change produces a comparable recording
+instead of a new opinion. It is not part of the icon manifest: a GIF's bytes
+depend on the encoder version, so a hash there would compare ffmpeg builds
+rather than the product. `ReadmeMediaTest` keeps the links, the language
+pairing, the `alt` text and the size budget honest.
 
 ### Theme and language resources
 
@@ -645,8 +646,8 @@ mvn test -Dtest=SessionStatsTest#wordCountIsCorrect
 | `PackagingNoticesTest` | The packaging contract: `META-INF/THIRD-PARTY-NOTICES` and all three license texts are on the classpath, the notice names every bundled component with its real SPDX id, states that FFmpeg is not distributed, stays LF-only within 100 columns, and is byte-identical to the checked-in file so a stale build output cannot pass |
 | `ContrastRatioTest` | WCAG contrast maths (black-on-white 21:1, identical colours 1:1, the 4.5 boundary) and CSS-parsing guards that fail the build if status text, the autosave warning, the toolbar text, a plain popup row or the default editor text falls below AA or 13 px (or a theme declares a token `base.css` never reads), the focus ring falls below 3:1, highlighted popup-row text falls below AA, the popup cell font size drifts from the closed combo's, the focus colour is transparent, or a theme declares a JavaFX CSS property that does not exist (`-fx-letter-spacing`, `-fx-transition`) |
 | `CiGatesTest` | The CI gate contract: the shared workflow really invokes the icon freshness check and the artifact verification, the icon check runs before the build and on both OS legs without re-rasterising, the artifact check runs after packaging, that artifact gate stays on the Linux leg (it unpacks the `.deb`), both `maven.yml` and `release.yml` call the shared workflow rather than keeping their own step lists, and the release downloads only the normalised `dist/` assets |
-| `ReadmeMediaTest` | The README screenshots are real: every `docs/media` reference exists and is not empty, each half shows the recording of its own UI language, every image tag carries `alt` text, the hero animation sits above the feature list, the GIF is document-sized and inside its byte budget, nothing lands in `src/main/resources/icons`, and `capture-hero-gif.sh` still produces the files the READMEs show |
-| `SitePageTest` | The introduction page in `site/` and its publisher: every sentence, screenshot and `alt` text exists in both languages and the language switch is a radio group with real labels, the page loads no third-party stylesheet, script or image and links nowhere but GitHub, the download button follows `/releases/latest` instead of a hard-coded version, and the deploy job borrows `docs/media` recordings, declares its Pages permissions and ignores the staged copy |
+| `ReadmeMediaTest` | The README screenshots are real: every `docs/media` reference exists and is not empty, each half shows the recording of its own UI language, every image tag carries `alt` text, the hero animation sits above the feature list, all six language clips are document-sized and inside their byte budget, nothing lands in `src/main/resources/icons`, and `capture-hero-gif.sh` still produces the files the documents show |
+| `SitePageTest` | The introduction page in `site/` and its publisher: every sentence, screenshot and `alt` text exists in all six languages, each language shows its own `hero-<language>.gif` and the switch is a radio group with real labels, the page loads no third-party stylesheet, script or image and links nowhere but GitHub, the download button follows `/releases/latest` instead of a hard-coded version, and the deploy job borrows `docs/media` recordings, declares its Pages permissions and ignores the staged copy |
 | `ReadmeTestTableTest` | The test-class table is derived, not remembered: every `*Test.java` under `src/test` has a row in both READMEs, the Turkish table is as complete as the English one, and no row names a class that no longer exists |
 | `ReleaseNotesTest` | The release contract: every artifact upload carries a short retention, the release body comes from the checked-in template, the template stays bilingual with no literal version and the same verification commands in both halves, the note measures download sizes, and the workflow can dry-run while a manual run cannot publish |
 | `ReleaseAssetsScriptTest` | The portable-archive script: a drive-lettered path is not read as a `tar` host name, and plain paths still produce an archive with a single top-level directory |

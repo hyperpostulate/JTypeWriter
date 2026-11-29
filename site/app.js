@@ -102,10 +102,11 @@
         });
 
         document.querySelectorAll("[data-src-en]").forEach(function (image) {
-            // Only English and Turkish were recorded, so every other language
-            // shows the English clip rather than the previous language's: a
-            // German reader seeing the Turkish recording would be worse than
-            // seeing a language they can at least follow.
+            // Every language the editor ships has its own recording, taken from
+            // the packaged application in that language. The English clip is a
+            // last-resort fallback only, for a language with no attribute, so a
+            // future language can be added to the switch before its clip exists
+            // rather than showing another language's toolbar.
             var source = image.getAttribute("data-src-" + language)
                     || image.getAttribute("data-src-" + FALLBACK);
             if (source) {

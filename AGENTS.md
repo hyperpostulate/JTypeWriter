@@ -187,8 +187,10 @@ suite is the gate, and it enforces several non-code invariants below.
   `package.sh`/`verify-artifacts.sh` require that text in the image, the jar and the `.deb`.
 - The README's screenshot has one source: `scripts/capture-hero-gif.sh`, which records the
   **packaged** image (so run `package.sh` first) under Xvfb + xfwm4 with a throwaway
-  `user.home`, and writes `docs/media/hero-en.gif` / `docs/media/hero-tr.gif` (10 s, 900 px,
-  dark theme, both language halves). Never hand-record a replacement, never put document media
+  `user.home`, and writes `docs/media/hero-<language>.gif` for all six languages (10 s, 900 px,
+  dark theme, the same paragraph translated, each in that language's own toolbar). Its `en`/`tr`
+  clips are what the READMEs show; the site switches between all six. Never hand-record a
+  replacement, never put document media
   under `src/main/resources` (it is packed into the jar and `generate-icons.py --check` rejects
   stray images), and never add a GIF to `icons.manifest`: encoder output is not byte-stable.
   `ReadmeMediaTest` pins the links, the per-language pairing, `alt` text, position above the
@@ -202,8 +204,9 @@ suite is the gate, and it enforces several non-code invariants below.
   Every sentence is authored once per language in the markup (`data-en` through `data-it`, the
   same six the bundles carry) so the page still reads without JavaScript, and the deploy job
   copies `docs/media/hero-*.gif` in at build time — `site/assets/` is generated and ignored.
-  Only English and Turkish were ever recorded, so the other four languages fall back to the
-  English clip inside `app.js` rather than to files nobody captured. The page names no version:
+  Every language has its own recording, and the page shows `hero-<language>.gif` for the
+  selected one; `app.js` keeps an English fallback only for a language added to the switch
+  before its clip is captured. The page names no version:
   its only download action is `/releases/latest`, the same address the in-app update check
   reads. `SitePageTest` pins the per-language parity, the dropdown's order, the absence of any
   non-GitHub resource or link, and the copy-not-commit rule.

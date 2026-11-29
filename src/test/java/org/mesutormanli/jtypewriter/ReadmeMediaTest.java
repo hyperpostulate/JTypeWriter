@@ -160,10 +160,15 @@ class ReadmeMediaTest {
      * A recording that is small in bytes can still be enormous on screen, which
      * is what makes a page scroll sideways; the GIF header carries the logical
      * screen size, so it is read without decoding any frames.
+     *
+     * <p>Every language has a clip now, because the site switches between them:
+     * one that is missing or outside the size band would surface as a broken
+     * image or a sideways scroll only after the page was published.</p>
      */
     @Test
     void theHeroAnimationIsDocumentSized() throws IOException {
-        for (var name : List.of("hero-en.gif", "hero-tr.gif")) {
+        for (var name : List.of("hero-en.gif", "hero-tr.gif", "hero-de.gif",
+                "hero-fr.gif", "hero-es.gif", "hero-it.gif")) {
             var file = MEDIA_DIR.resolve(name);
             var bytes = Files.readAllBytes(file);
             assertTrue(bytes.length > 6 && bytes[0] == 'G' && bytes[1] == 'I' && bytes[2] == 'F',
@@ -214,12 +219,13 @@ class ReadmeMediaTest {
         var script = Files.readString(CAPTURE_SCRIPT, StandardCharsets.UTF_8);
         assertTrue(script.contains("OUT_DIR=\"docs/media\""), CAPTURE_SCRIPT
                 + " does not write into docs/media, which is where the READMEs look");
-        for (var language : List.of("en", "tr")) {
-            assertTrue(script.contains("[en]") && script.contains("[tr]"),
-                    CAPTURE_SCRIPT + " does not declare both language samples");
+        for (var language : List.of("en", "tr", "de", "fr", "es", "it")) {
+            assertTrue(script.contains("[" + language + "]"),
+                    CAPTURE_SCRIPT + " does not declare a " + language + " sample, so "
+                            + "docs/media/hero-" + language + ".gif has no producer");
             assertTrue(script.contains("hero-$language.gif"),
                     CAPTURE_SCRIPT + " does not name its output hero-<language>.gif, so the"
-                            + " README's hero-" + language + ".gif has no producer");
+                            + " documented hero-" + language + ".gif has no producer");
         }
         assertTrue(script.contains("releases/linux/JTypeWriter/bin/JTypeWriter"),
                 CAPTURE_SCRIPT + " does not record the packaged application, so the"

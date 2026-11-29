@@ -4,11 +4,13 @@
 # language, so the screenshot in the documentation is a picture of the artifact
 # a user downloads rather than of a developer's checkout:
 #
-#   ./scripts/capture-hero-gif.sh              # both languages
-#   ./scripts/capture-hero-gif.sh en           # just one
-#   ./scripts/capture-hero-gif.sh --list       # what it would write
+#   ./scripts/capture-hero-gif.sh                      # all six languages
+#   ./scripts/capture-hero-gif.sh en                   # just one
+#   ./scripts/capture-hero-gif.sh de fr es it          # a few
+#   ./scripts/capture-hero-gif.sh --list               # what it would write
 #
-# Output: docs/media/hero-en.gif and docs/media/hero-tr.gif.
+# Output: docs/media/hero-en.gif, hero-tr.gif, hero-de.gif, hero-fr.gif,
+# hero-es.gif and hero-it.gif - one per language the editor ships.
 #
 # Why an application image and not `mvn javafx:run`: the image is what ships,
 # so it is what the document should show. Run `./scripts/package.sh` first.
@@ -63,37 +65,48 @@ TARGET_SECONDS=10
 PRE_ROLL_SECONDS=1
 POST_ROLL_SECONDS=2.5
 OUTPUT_WIDTH=900
-# A README opens on every visitor's first screen; two files at 3 MiB each is
-# already a noticeable download, so the budget is a hard failure, not advice.
+# A README opens on every visitor's first screen and the site loads one clip per
+# language, so a clip that grows past its budget is a noticeable download; the
+# budget is a hard failure, not advice.
 MAX_BYTES=3145728
 
-# Turkish needs the dotless i, s-cedilla and g-breve in the recording, so the
-# sample text is Turkish in the Turkish capture - an English paragraph with a
-# Turkish toolbar would not show what the language actually does.
+# Every language the editor ships gets its own recording, because the toolbar and
+# the status bar are what the clip actually shows: a German reader watching the
+# English clip would see a product that does not look like theirs. The sample is
+# the same paragraph translated, so all six clips type the same thought.
 declare -A SAMPLE_TEXT=(
     [en]='Later the street drew back into its own darkness. Somewhere a door closed, and the page kept filling anyway.'
     [tr]='Sonra sokak kendi karanlığına çekildi. Uzakta bir kapı kapandı ve sayfa dolmaya devam etti.'
+    [de]='Später zog sich die Straße in ihre eigene Dunkelheit zurück. Irgendwo fiel eine Tür ins Schloss, und die Seite füllte sich trotzdem weiter.'
+    [fr]="Plus tard, la rue se retira dans sa propre obscurité. Quelque part, une porte se referma, et la page continua de se remplir."
+    [es]='Más tarde, la calle se replegó en su propia oscuridad. En algún lugar se cerró una puerta, y la página siguió llenándose.'
+    [it]='Più tardi la strada si ritrasse nel proprio buio. Da qualche parte una porta si chiuse, e la pagina continuò a riempirsi.'
 )
 # The document name is part of every frame's title bar, so it is the language's
 # own word for the same idea rather than a transliteration of it.
 declare -A DOCUMENT_NAME=(
     [en]='night-notes.txt'
     [tr]='gece-notlari.txt'
+    [de]='nachtnotizen.txt'
+    [fr]='notes-de-nuit.txt'
+    [es]='notas-nocturnas.txt'
+    [it]='note-notturne.txt'
 )
 
 note() { echo "==> $*"; }
 fail() { echo "error: $*" >&2; exit 1; }
 
 WANT=()
+LANGUAGES=(en tr de fr es it)
 for argument in "$@"; do
     case "$argument" in
         --list)  LIST_ONLY=1 ;;
-        en|tr)   WANT+=("$argument") ;;
-        *) fail "unknown option: $argument (expected en, tr or --list)" ;;
+        en|tr|de|fr|es|it) WANT+=("$argument") ;;
+        *) fail "unknown option: $argument (expected ${LANGUAGES[*]} or --list)" ;;
     esac
 done
 if [[ ${#WANT[@]} -eq 0 ]]; then
-    WANT=(en tr)
+    WANT=("${LANGUAGES[@]}")
 fi
 
 if [[ "${LIST_ONLY:-0}" == "1" ]]; then

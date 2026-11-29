@@ -149,8 +149,9 @@ Bu eksen, ürünün "hobi projesi" çıtasını en net aştığı yerdir.
   okunabilen işaretleme, GitHub Pages'e **artifact** ile yayın, üçüncü taraf
   kaynak yok.
 - **Hero GIF'ler:** README ve site, paketlenmiş uygulamanın gerçek kaydını
-  kullanıyor (`docs/media/hero-en.gif`, `hero-tr.gif`; 900 px, 2 MiB bütçesi
-  testle pinli).
+  kullanıyor; altı dilin her biri için ayrı bir kayıt var
+  (`docs/media/hero-<dil>.gif`, aynı paragrafın çevirisi, 900 px, 2 MiB bütçesi
+  testle pinli) ve site dil değiştiğinde o dilin kaydını gösteriyor.
 - **İki dilli README**, kullanıcıyı önce ne yaptığıyla karşılayacak sırada;
   teknik malzeme sona taşınmış.
 - **Kart metinleri tek kaynak:** hoş geldin ve hakkında kartlarının açılış

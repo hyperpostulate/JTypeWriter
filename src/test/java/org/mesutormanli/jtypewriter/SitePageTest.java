@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Nothing here renders the page - there is no browser in the suite and no
  * toolkit may be started - so these are the properties that would otherwise rot
- * silently: every sentence exists in both languages, the page asks no third
+ * silently: every sentence exists in all six languages, the page asks no third
  * party for anything, the one action it offers goes to the release page rather
  * than to a hard-coded version, and the deploy job borrows the hero recordings
  * from {@code docs/media} instead of keeping a second copy that can drift from
@@ -78,13 +78,15 @@ class SitePageTest {
             }
         }
 
-        // The recordings are the exception, and deliberately so: only English and
-        // Turkish were ever captured (scripts/capture-hero-gif.sh records the
-        // packaged image in those two halves), so the other four languages fall
-        // back to the English clip inside the script rather than to a second pair
-        // of files nobody recorded.
-        assertTrue(count(html, "data-src-en=\"") == 1, "the page has no English recording");
-        assertTrue(count(html, "data-src-tr=\"") == 1, "the page has no Turkish recording");
+        // Every language the editor ships has its own recording, and the switch
+        // must point at it rather than falling back to English: the whole point
+        // of the clip is that the toolbar is the reader's own language. The
+        // English fallback inside the script is a safety net for a language
+        // added to the switch before its clip exists, not the normal path.
+        for (var language : LANGUAGES) {
+            assertTrue(count(html, "data-src-" + language + "=\"assets/hero-" + language + ".gif\"") == 1,
+                    "the page does not show its own hero-" + language + ".gif recording");
+        }
     }
 
     /**
@@ -247,12 +249,25 @@ class SitePageTest {
         assertTrue(workflow.contains("concurrency:"),
                 "two pushes must not deploy over each other");
 
-        for (var language : List.of("en", "tr")) {
+        // The deploy job copies docs/media/hero-<language>.gif for every
+        // language, so the assertion is on the pattern the loop uses plus the
+        // list of languages it walks - naming six literal `cp` lines would let
+        // the loop and the list drift apart.
+        var languages = Pattern.compile("for language in ([a-z ]+);")
+                .matcher(workflow);
+        assertTrue(languages.find() && languages.group(1).trim().equals("en tr de fr es it"),
+                "the deploy job does not walk the six languages");
+        assertTrue(workflow.contains("docs/media/hero-$language.gif"),
+                "the deploy job does not copy docs/media/hero-<language>.gif into the site");
+        assertTrue(workflow.contains("site/assets/hero-$language.gif"),
+                "the deploy job does not stage the recording under site/assets");
+
+        for (var language : List.of("en", "tr", "de", "fr", "es", "it")) {
             var source = "docs/media/hero-" + language + ".gif";
-            assertTrue(workflow.contains(source),
-                    "the deploy job does not copy " + source + " into the site");
             assertTrue(Files.isRegularFile(Path.of(source)),
                     source + " is missing; run scripts/capture-hero-gif.sh first");
+            assertTrue(read(INDEX).contains("assets/hero-" + language + ".gif"),
+                    "the page never shows hero-" + language + ".gif");
         }
 
         // The staged copies are build output, not sources: a run of the workflow

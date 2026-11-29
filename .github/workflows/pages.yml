@@ -49,7 +49,7 @@ jobs:
       - name: Assemble the site
         run: |
           set -eu
-          for language in en tr; do
+          for language in en tr de fr es it; do
             source="docs/media/hero-$language.gif"
             if [ ! -f "$source" ]; then
               echo "no $source - run scripts/capture-hero-gif.sh first" >&2
@@ -59,8 +59,9 @@ jobs:
           icon=src/main/resources/icons/jtypewriter.svg
           mkdir -p site/assets
           cp "$icon" site/assets/icon.svg
-          cp docs/media/hero-en.gif site/assets/hero-en.gif
-          cp docs/media/hero-tr.gif site/assets/hero-tr.gif
+          for language in en tr de fr es it; do
+            cp "docs/media/hero-$language.gif" "site/assets/hero-$language.gif"
+          done
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5.0.0
 
