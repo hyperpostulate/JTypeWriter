@@ -37,12 +37,13 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Build and deploy are separate jobs on purpose: deploy-pages lists the run's
+# artifacts through the API, and an upload made moments earlier in the same job
+# may not be visible to it yet, which fails with "Found 0 artifact(s)". A
+# separate job starts only after the artifact exists.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -69,5 +70,12 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
